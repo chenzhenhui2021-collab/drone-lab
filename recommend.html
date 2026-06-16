@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026年最值得买的无人机推荐 — DroneLab</title>
+<meta name="description" content="2026年最值得买的无人机推荐：按预算（2000-5000/5000-15000/15000+）和用途（航拍/植保/测绘/穿越机）精准推荐，新手不踩坑。">
+<meta name="keywords" content="无人机推荐,2026无人机推荐,大疆推荐,穿越机推荐,航拍无人机推荐,植保无人机推荐">
+<style>
+:root {
+  --bg: #000000; --surface: #111111; --card: #161616; --border: #222222;
+  --border-hover: #333333; --text: #f5f5f7; --text2: #86868b; --text3: #6e6e73;
+  --accent: #0071e3; --accent-light: #2997ff; --accent-glow: rgba(0,113,227,0.15);
+  --green: #30d158; --orange: #ff9f0a; --red: #ff453a; --purple: #bf5af2;
+  --radius: 20px; --radius-sm: 12px; --transition: 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; -webkit-font-smoothing:antialiased; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden;
+}
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:rgba(0,0,0,0.82); backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+nav .nav-inner {
+  max-width:1200px; margin:0 auto; display:flex; align-items:center;
+  justify-content:space-between; height:52px; padding:0 2rem;
+}
+nav .logo {
+  font-size:1.2rem; font-weight:700; color:var(--text);
+  text-decoration:none; display:flex; align-items:center; gap:10px; letter-spacing:-0.02em;
+}
+nav .logo svg { width:28px; height:28px; }
+nav .logo span { background:linear-gradient(135deg, var(--accent-light), #5e5ce6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+nav .links { display:flex; gap:2rem; list-style:none; align-items:center; }
+nav .links a { color:var(--text2); text-decoration:none; font-size:0.82rem; font-weight:450; transition:color 0.2s; letter-spacing:-0.01em; }
+nav .links a:hover { color:var(--text); }
+
+section { padding:6rem 2rem 4rem; }
+.section-inner { max-width:1100px; margin:0 auto; }
+.section-label { display:inline-block; font-size:0.75rem; font-weight:600; color:var(--accent-light); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.8rem; }
+.section-title { font-size:2.4rem; font-weight:700; letter-spacing:-0.03em; margin-bottom:0.8rem; line-height:1.15; }
+.section-desc { color:var(--text2); font-size:1.05rem; margin-bottom:3rem; max-width:600px; line-height:1.55; }
+
+/* Tabs */
+.tabs { display:flex; gap:0.5rem; margin-bottom:2rem; flex-wrap:wrap; }
+.tab-btn {
+  padding:10px 24px; border-radius:50px; border:1px solid var(--border);
+  background:transparent; color:var(--text2); cursor:pointer;
+  font-size:0.88rem; font-weight:500; font-family:inherit;
+  transition:all 0.25s;
+}
+.tab-btn:hover { border-color:var(--border-hover); color:var(--text); }
+.tab-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+
+.tab-content { display:none; animation:fadeIn 0.35s ease; }
+.tab-content.active { display:block; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+
+/* Drone Cards */
+.drone-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:1.2rem; margin-bottom:3rem; }
+.drone-card {
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:1.8rem; transition:all var(--transition); position:relative; overflow:hidden;
+}
+.drone-card::before { content:''; position:absolute; inset:0; opacity:0; transition:opacity var(--transition); background:radial-gradient(circle at 50% 0%, var(--accent-glow), transparent 70%); }
+.drone-card:hover { transform:translateY(-6px); border-color:var(--border-hover); box-shadow:0 20px 50px rgba(0,0,0,0.5); }
+.drone-card:hover::before { opacity:1; }
+.drone-card .drone-badge { display:inline-block; padding:3px 12px; border-radius:50px; font-size:0.72rem; font-weight:600; margin-bottom:0.8rem; position:relative; z-index:1; }
+.badge-best { background:rgba(48,209,88,0.12); color:var(--green); }
+.badge-value { background:rgba(0,113,227,0.12); color:var(--accent-light); }
+.badge-pro { background:rgba(191,90,242,0.12); color:var(--purple); }
+.drone-card .drone-name { font-size:1.2rem; font-weight:700; margin-bottom:0.3rem; position:relative; z-index:1; }
+.drone-card .drone-price { font-size:1.5rem; font-weight:700; color:var(--accent-light); margin-bottom:1rem; position:relative; z-index:1; }
+.drone-card .drone-price small { font-size:0.8rem; color:var(--text3); font-weight:400; }
+.drone-card .specs { list-style:none; position:relative; z-index:1; }
+.drone-card .specs li { padding:0.5rem 0; border-bottom:1px solid rgba(255,255,255,0.04); font-size:0.85rem; color:var(--text2); display:flex; justify-content:space-between; }
+.drone-card .specs li:last-child { border-bottom:none; }
+.drone-card .specs li .spec-val { color:var(--text); font-weight:500; }
+.drone-card .verdict { margin-top:1rem; padding:0.8rem; background:rgba(0,113,227,0.06); border-radius:10px; font-size:0.82rem; color:var(--accent-light); position:relative; z-index:1; }
+
+/* Use-case Section */
+.use-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:1rem; margin-bottom:3rem; }
+.use-card {
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:1.8rem; text-align:center; transition:all var(--transition);
+}
+.use-card:hover { transform:translateY(-4px); border-color:var(--border-hover); }
+.use-card .use-icon { font-size:2.4rem; margin-bottom:0.8rem; }
+.use-card h3 { font-size:1.1rem; font-weight:600; margin-bottom:0.5rem; }
+.use-card p { color:var(--text2); font-size:0.85rem; line-height:1.5; }
+.use-card .use-rec { margin-top:0.8rem; font-size:0.82rem; color:var(--accent-light); font-weight:600; }
+
+footer { text-align:center; padding:3rem 2rem; border-top:1px solid var(--border); color:var(--text3); font-size:0.8rem; }
+footer a { color:var(--text2); text-decoration:none; }
+footer a:hover { color:var(--text); }
+
+.reveal { opacity:0; transform:translateY(30px); transition:all 0.7s cubic-bezier(0.25, 0.1, 0.25, 1); }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.delay-1 { transition-delay:0.1s; } .delay-2 { transition-delay:0.2s; } .delay-3 { transition-delay:0.3s; }
+
+@media (max-width:768px) {
+  nav .links { display:none; }
+  section { padding:5rem 1.2rem 3rem; }
+  .section-title { font-size:1.8rem; }
+  .drone-grid { grid-template-columns:1fr; }
+  .use-grid { grid-template-columns:1fr 1fr; }
+  .tabs { gap:0.3rem; }
+  .tab-btn { padding:8px 16px; font-size:0.8rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/drone-lab/" class="logo">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path d="M16 2L6 12h6v6h8v-6h6L16 2z" fill="url(#logo-grad)"/>
+        <rect x="13" y="18" width="6" height="4" rx="1" fill="url(#logo-grad)"/>
+        <rect x="11" y="22" width="10" height="2" rx="1" fill="url(#logo-grad)"/>
+        <circle cx="8" cy="25" r="2" fill="url(#logo-grad)"/>
+        <circle cx="24" cy="25" r="2" fill="url(#logo-grad)"/>
+        <defs><linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#2997ff"/><stop offset="1" stop-color="#5e5ce6"/></linearGradient></defs>
+      </svg>
+      <span>DroneLab</span>
+    </a>
+    <ul class="links">
+      <li><a href="/drone-lab/">首页</a></li>
+      <li><a href="price.html">价格</a></li>
+      <li><a href="license.html">考证</a></li>
+      <li><a href="recommend.html">推荐</a></li>
+      <li><a href="about.html">关于</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section>
+  <div class="section-inner">
+    <div class="section-label reveal">🛒 选购指南</div>
+    <h1 class="section-title reveal">2026年最值得买的无人机推荐</h1>
+    <p class="section-desc reveal">按预算和用途精准推荐，每一台都经过实测验证，新手不踩坑。</p>
+
+    <!-- Budget Tabs -->
+    <h2 style="font-size:1.4rem;font-weight:700;margin-bottom:1.2rem;" class="reveal">💰 按预算选</h2>
+    <div class="tabs reveal delay-1" id="budgetTabs">
+      <button class="tab-btn active" data-tab="tab-budget-low">¥2,000 – 5,000</button>
+      <button class="tab-btn" data-tab="tab-budget-mid">¥5,000 – 15,000</button>
+      <button class="tab-btn" data-tab="tab-budget-high">¥15,000+</button>
+    </div>
+
+    <div class="tab-content active" id="tab-budget-low">
+      <div class="drone-grid">
+        <div class="drone-card">
+          <span class="drone-badge badge-best">🥇 最佳入门</span>
+          <div class="drone-name">DJI Neo</div>
+          <div class="drone-price">¥2,099 <small>起</small></div>
+          <ul class="specs">
+            <li>相机<span class="spec-val">1/2英寸 12MP</span></li>
+            <li>视频<span class="spec-val">4K/30fps</span></li>
+            <li>续航<span class="spec-val">18分钟</span></li>
+            <li>重量<span class="spec-val">135g</span></li>
+            <li>避障<span class="spec-val">下视</span></li>
+          </ul>
+          <div class="verdict">💡 推荐理由：手掌起降、AI跟拍、无需遥控器也能飞，最轻松的入门体验</div>
+        </div>
+        <div class="drone-card">
+          <span class="drone-badge badge-value">💰 性价比</span>
+          <div class="drone-name">DJI Mini 4K</div>
+          <div class="drone-price">¥2,399 <small>起</small></div>
+          <ul class="specs">
+            <li>相机<span class="spec-val">1/2.3英寸 12MP</span></li>
+            <li>视频<span class="spec-val">4K/30fps</span></li>
+            <li>续航<span class="spec-val">31分钟</span></li>
+            <li>重量<span class="spec-val">249g</span></li>
+            <li>避障<span class="spec-val">下视</span></li>
+          </ul>
+          <div class="verdict">💡 推荐理由：三轴云台+31分钟续航，2000元价位无敌手</div>
+        </div>
+        <div class="drone-card">
+          <span class="drone-badge badge-value">🔧 DIY首选</span>
+          <div class="drone-name">自组3寸穿越机</div>
+          <div class="drone-price">¥2,500 – 4,000</div>
+          <ul class="specs">
+            <li>飞控<span class="spec-val">F405 AIO</span></li>
+            <li>图传<span class="spec-val">模拟/数字</span></li>
+            <li>续航<span class="spec-val">5-8分钟</span></li>
+            <li>重量<span class="spec-val">150-250g</span></li>
+            <li>速度<span class="spec-val">80km/h+</span></li>
+          </ul>
+          <div class="verdict">💡 推荐理由：学习飞行原理和组装维修的最佳平台，摔了不心疼</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-budget-mid">
+      <div class="drone-grid">
+        <div class="drone-card">
+          <span class="drone-badge badge-best">🥇 航拍首选</span>
+          <div class="drone-name">DJI Air 3S</div>
+          <div class="drone-price">¥7,988 <small>起</small></div>
+          <ul class="specs">
+            <li>相机<span class="spec-val">双摄 1英寸+1/1.3英寸</span></li>
+            <li>视频<span class="spec-val">4K/120fps HDR</span></li>
+            <li>续航<span class="spec-val">46分钟</span></li>
+            <li>图传<span class="spec-val">O4 20km</span></li>
+            <li>避障<span class="spec-val">全向</span></li>
+          </ul>
+          <div class="verdict">💡 推荐理由：双摄+全向避障+46分钟续航，万元内航拍最强选择</div>
+        </div>
+        <div class="drone-card">
+          <span class="drone-badge badge-value">📱 便携旗舰</span>
+          <div class="drone-name">DJI Mini 5 Pro</div>
+          <div class="drone-price">¥5,788 <small>起</small></div>
+          <ul class="specs">
+            <li>相机<span class="spec-val">1英寸 48MP</span></li>
+            <li>视频<span class="spec-val">4K/100fps</span></li>
+            <li>续航<span class="spec-val">34分钟</span></li>
+            <li>重量<span class="spec-val">249g</span></li>
+            <li>避障<span class="spec-val">全向</span></li>
+          </ul>
+          <div class="verdict">💡 推荐理由：249g无需登记+全向避障+1英寸底，旅行航拍神器</div>
+        </div>
+        <div class="drone-card">
+          <span class="drone-badge badge-pro">🎮 FPV</span>
+          <div class="drone-name">DJI Avata 3</div>
+          <div class="drone-price">¥5,988 <small>起</small></div>
+          <ul class="specs">
+            <li>相机<span class="spec-val">1/1.3英寸 48MP</span></li>
+            <li>视频<span class="spec-val">4K/120fps</span></li>
+            <li>续航<span class="spec-val">25分钟</span></li>
+            <li>重量<span class="spec-val">458g</span></li>
+            <li>特点<span class="spec-val">一体化桨保、穿越摇杆</span></li>
+          </ul>
+          <div class="verdict">💡 推荐理由：上手即飞的FPV体验，桨保设计室内也能飞</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-budget-high">
+      <div class="drone-grid">
+        <div class="drone-card">
+          <span class="drone-badge badge-best">🥇 专业航拍</span>
+          <div class="drone-name">DJI Mavic 4 Pro</div>
+          <div class="drone-price">¥15,888 <small>起</small></div>
+          <ul class="specs">
+            <li>相机<span class="spec-val">4/3 CMOS Hasselblad</span></li>
+            <li>视频<span class="spec-val">6K/60fps ProRes</span></li>
+            <li>续航<span class="spec-val">43分钟</span></li>
+            <li>图传<span class="spec-val">O4+ 15km</span></li>
+            <li>避障<span class="spec-val">全向+激光雷达</span></li>
+          </ul>
+          <div class="verdict">💡 推荐理由：哈苏色彩科学+多焦段，专业影视创作的不二之选</div>
+        </div>
+        <div class="drone-card">
+          <span class="drone-badge badge-pro">🎬 影视级</span>
+          <div class="drone-name">DJI Inspire 4</div>
+          <div class="drone-price">¥40,000 – 80,000</div>
+          <ul class="specs">
+            <li>相机<span class="spec-val">全画幅 8K 可换镜头</span></li>
+            <li>视频<span class="spec-val">8K/75fps RAW</span></li>
+            <li>续航<span class="spec-val">28分钟</span></li>
+            <li>操作<span class="spec-val">双人（飞手+云台手）</span></li>
+            <li>适用<span class="spec-val">电影/广告/纪录片</span></li>
+          </ul>
+          <div class="verdict">💡 推荐理由：全画幅+可换镜头+RAW，影视工业级工具</div>
+        </div>
+        <div class="drone-card">
+          <span class="drone-badge badge-pro">🌾 农业</span>
+          <div class="drone-name">DJI Agras T60</div>
+          <div class="drone-price">¥45,000 – 60,000</div>
+          <ul class="specs">
+            <li>载荷<span class="spec-val">60kg喷洒 / 70kg播撒</span></li>
+            <li>效率<span class="spec-val">20公顷/小时</span></li>
+            <li>定位<span class="spec-val">RTK厘米级</span></li>
+            <li>特点<span class="spec-val">地形跟随、全自动</span></li>
+            <li>回本<span class="spec-val">1-2季</span></li>
+          </ul>
+          <div class="verdict">💡 推荐理由：植保效率最高的机型之一，适合规模化作业</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Use-case Section -->
+    <h2 style="font-size:1.4rem;font-weight:700;margin:3rem 0 1.2rem;" class="reveal">🎯 按用途选</h2>
+    <div class="use-grid reveal delay-1">
+      <div class="use-card">
+        <div class="use-icon">📸</div>
+        <h3>航拍摄影</h3>
+        <p>旅游记录、短视频创作、商业航拍接单</p>
+        <div class="use-rec">推荐：DJI Air 3S / Mini 5 Pro</div>
+      </div>
+      <div class="use-card">
+        <div class="use-icon">🌾</div>
+        <h3>农业植保</h3>
+        <p>农药喷洒、施肥、播种，规模化农田作业</p>
+        <div class="use-rec">推荐：DJI Agras T60 / T25</div>
+      </div>
+      <div class="use-card">
+        <div class="use-icon">🗺️</div>
+        <h3>测绘建模</h3>
+        <p>地形测绘、三维建模、工程测量、巡检</p>
+        <div class="use-rec">推荐：DJI Mavic 4E / Matrice 350</div>
+      </div>
+      <div class="use-card">
+        <div class="use-icon">🏎️</div>
+        <h3>穿越机/FPV</h3>
+        <p>竞速、花飞、Freestyle、沉浸式飞行体验</p>
+        <div class="use-rec">推荐：自组5寸 / DJI Avata 3</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>🛸 DroneLab 无人机一站式导航平台</p>
+  <p style="margin-top:0.3rem;">推荐仅供参考 · 请根据实际需求选择 · <a href="/drone-lab/">返回首页</a></p>
+</footer>
+
+<script>
+// Tabs
+document.querySelectorAll('#budgetTabs .tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#budgetTabs .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+// Reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

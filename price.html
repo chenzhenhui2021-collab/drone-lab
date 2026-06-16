@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>无人机多少钱一台？（2026价格全解析） — DroneLab</title>
+<meta name="description" content="2026年无人机价格全解析：入门2000-5000元、进阶5000-15000元、专业15000元以上，大疆、穿越机、植保机价格对比，帮你选对不选贵。">
+<meta name="keywords" content="无人机多少钱,无人机价格,大疆价格,穿越机价格,植保无人机价格,2026无人机价格">
+<style>
+:root {
+  --bg: #000000; --surface: #111111; --card: #161616; --border: #222222;
+  --border-hover: #333333; --text: #f5f5f7; --text2: #86868b; --text3: #6e6e73;
+  --accent: #0071e3; --accent-light: #2997ff; --accent-glow: rgba(0,113,227,0.15);
+  --green: #30d158; --orange: #ff9f0a; --red: #ff453a; --purple: #bf5af2;
+  --radius: 20px; --radius-sm: 12px; --transition: 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; -webkit-font-smoothing:antialiased; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden;
+}
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:rgba(0,0,0,0.82); backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+nav .nav-inner {
+  max-width:1200px; margin:0 auto; display:flex; align-items:center;
+  justify-content:space-between; height:52px; padding:0 2rem;
+}
+nav .logo {
+  font-size:1.2rem; font-weight:700; color:var(--text);
+  text-decoration:none; display:flex; align-items:center; gap:10px; letter-spacing:-0.02em;
+}
+nav .logo svg { width:28px; height:28px; }
+nav .logo span { background:linear-gradient(135deg, var(--accent-light), #5e5ce6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+nav .links { display:flex; gap:2rem; list-style:none; align-items:center; }
+nav .links a { color:var(--text2); text-decoration:none; font-size:0.82rem; font-weight:450; transition:color 0.2s; letter-spacing:-0.01em; }
+nav .links a:hover { color:var(--text); }
+
+section { padding:6rem 2rem 4rem; }
+.section-inner { max-width:1100px; margin:0 auto; }
+.section-label { display:inline-block; font-size:0.75rem; font-weight:600; color:var(--accent-light); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.8rem; }
+.section-title { font-size:2.4rem; font-weight:700; letter-spacing:-0.03em; margin-bottom:0.8rem; line-height:1.15; }
+.section-desc { color:var(--text2); font-size:1.05rem; margin-bottom:3rem; max-width:600px; line-height:1.55; }
+
+/* Summary Table */
+.summary-table { width:100%; border-collapse:collapse; margin-bottom:3rem; border-radius:var(--radius); overflow:hidden; border:1px solid var(--border); }
+.summary-table th { background:var(--surface); color:var(--text); font-size:0.85rem; font-weight:600; padding:1rem 1.2rem; text-align:left; border-bottom:1px solid var(--border); }
+.summary-table td { padding:1rem 1.2rem; font-size:0.9rem; border-bottom:1px solid var(--border); color:var(--text2); }
+.summary-table tr:last-child td { border-bottom:none; }
+.summary-table tr:hover td { background:rgba(255,255,255,0.02); }
+.summary-table .price-cell { color:var(--accent-light); font-weight:600; white-space:nowrap; }
+.summary-table .tag { display:inline-block; padding:2px 10px; border-radius:50px; font-size:0.72rem; font-weight:600; }
+.tag-entry { background:rgba(48,209,88,0.12); color:var(--green); }
+.tag-mid { background:rgba(0,113,227,0.12); color:var(--accent-light); }
+.tag-pro { background:rgba(191,90,242,0.12); color:var(--purple); }
+
+/* Category Section */
+.cat-section { margin-bottom:4rem; }
+.cat-header { display:flex; align-items:center; gap:1rem; margin-bottom:2rem; }
+.cat-header .cat-icon { font-size:2.4rem; }
+.cat-header h2 { font-size:1.8rem; font-weight:700; letter-spacing:-0.02em; }
+.cat-header .cat-range { color:var(--accent-light); font-size:0.9rem; font-weight:600; margin-left:auto; }
+
+.drone-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:1.2rem; }
+.drone-card {
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:1.8rem; transition:all var(--transition); position:relative; overflow:hidden;
+}
+.drone-card::before { content:''; position:absolute; inset:0; opacity:0; transition:opacity var(--transition); background:radial-gradient(circle at 50% 0%, var(--accent-glow), transparent 70%); }
+.drone-card:hover { transform:translateY(-6px); border-color:var(--border-hover); box-shadow:0 20px 50px rgba(0,0,0,0.5); }
+.drone-card:hover::before { opacity:1; }
+.drone-card .drone-name { font-size:1.2rem; font-weight:700; margin-bottom:0.3rem; position:relative; z-index:1; }
+.drone-card .drone-price { font-size:1.5rem; font-weight:700; color:var(--accent-light); margin-bottom:1rem; position:relative; z-index:1; }
+.drone-card .drone-price small { font-size:0.8rem; color:var(--text3); font-weight:400; }
+.drone-card .specs { list-style:none; position:relative; z-index:1; }
+.drone-card .specs li { padding:0.5rem 0; border-bottom:1px solid rgba(255,255,255,0.04); font-size:0.85rem; color:var(--text2); display:flex; justify-content:space-between; }
+.drone-card .specs li:last-child { border-bottom:none; }
+.drone-card .specs li .spec-val { color:var(--text); font-weight:500; }
+.drone-card .drone-tag { display:inline-block; padding:3px 12px; border-radius:50px; font-size:0.72rem; font-weight:600; margin-bottom:0.8rem; position:relative; z-index:1; }
+
+/* Price Note */
+.price-note { margin-top:3rem; padding:1.5rem; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); }
+.price-note h3 { font-size:1rem; font-weight:600; margin-bottom:0.8rem; }
+.price-note ul { list-style:none; }
+.price-note ul li { padding:0.3rem 0; color:var(--text2); font-size:0.88rem; }
+.price-note ul li::before { content:'•'; color:var(--accent-light); margin-right:8px; }
+
+footer { text-align:center; padding:3rem 2rem; border-top:1px solid var(--border); color:var(--text3); font-size:0.8rem; }
+footer a { color:var(--text2); text-decoration:none; }
+footer a:hover { color:var(--text); }
+
+.reveal { opacity:0; transform:translateY(30px); transition:all 0.7s cubic-bezier(0.25, 0.1, 0.25, 1); }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.delay-1 { transition-delay:0.1s; } .delay-2 { transition-delay:0.2s; } .delay-3 { transition-delay:0.3s; }
+
+@media (max-width:768px) {
+  nav .links { display:none; }
+  section { padding:5rem 1.2rem 3rem; }
+  .section-title { font-size:1.8rem; }
+  .drone-grid { grid-template-columns:1fr; }
+  .summary-table { font-size:0.78rem; }
+  .summary-table th, .summary-table td { padding:0.7rem 0.8rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/drone-lab/" class="logo">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path d="M16 2L6 12h6v6h8v-6h6L16 2z" fill="url(#logo-grad)"/>
+        <rect x="13" y="18" width="6" height="4" rx="1" fill="url(#logo-grad)"/>
+        <rect x="11" y="22" width="10" height="2" rx="1" fill="url(#logo-grad)"/>
+        <circle cx="8" cy="25" r="2" fill="url(#logo-grad)"/>
+        <circle cx="24" cy="25" r="2" fill="url(#logo-grad)"/>
+        <defs><linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#2997ff"/><stop offset="1" stop-color="#5e5ce6"/></linearGradient></defs>
+      </svg>
+      <span>DroneLab</span>
+    </a>
+    <ul class="links">
+      <li><a href="/drone-lab/">首页</a></li>
+      <li><a href="price.html">价格</a></li>
+      <li><a href="license.html">考证</a></li>
+      <li><a href="recommend.html">推荐</a></li>
+      <li><a href="about.html">关于</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section>
+  <div class="section-inner">
+    <div class="section-label reveal">💵 价格指南</div>
+    <h1 class="section-title reveal">无人机多少钱一台？</h1>
+    <p class="section-desc reveal">2026年最新价格全解析。从入门到专业，按预算选，不花冤枉钱。</p>
+
+    <!-- Summary Table -->
+    <div class="reveal delay-1">
+      <table class="summary-table">
+        <thead>
+          <tr><th>级别</th><th>价格区间</th><th>代表机型</th><th>适合人群</th><th>推荐指数</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-entry">入门级</span></td>
+            <td class="price-cell">¥2,000 – 5,000</td>
+            <td>DJI Neo / Mini 4K / 组装3寸</td>
+            <td>新手、学生、兴趣入门</td>
+            <td>⭐⭐⭐⭐⭐</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-mid">进阶级</span></td>
+            <td class="price-cell">¥5,000 – 15,000</td>
+            <td>DJI Air 3S / Mini 5 Pro / 5寸花飞</td>
+            <td>航拍爱好者、副业接单</td>
+            <td>⭐⭐⭐⭐⭐</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-pro">专业级</span></td>
+            <td class="price-cell">¥15,000+</td>
+            <td>DJI Mavic 4 Pro / Inspire 4 / 植保机</td>
+            <td>专业航拍、测绘、植保</td>
+            <td>⭐⭐⭐⭐</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 入门级 -->
+    <div class="cat-section reveal delay-1">
+      <div class="cat-header">
+        <span class="cat-icon">🟢</span>
+        <h2>入门级</h2>
+        <span class="cat-range">¥2,000 – 5,000</span>
+      </div>
+      <div class="drone-grid">
+        <div class="drone-card">
+          <span class="drone-tag tag-entry">最推荐入门</span>
+          <div class="drone-name">DJI Neo</div>
+          <div class="drone-price">¥2,099 <small>起</small></div>
+          <ul class="specs">
+            <li>相机<span class="spec-val">1/2英寸 12MP</span></li>
+            <li>视频<span class="spec-val">4K/30fps</span></li>
+            <li>续航<span class="spec-val">18分钟</span></li>
+            <li>重量<span class="spec-val">135g（无需登记）</span></li>
+            <li>特点<span class="spec-val">手掌起降、AI跟拍、一键成片</span></li>
+          </ul>
+        </div>
+        <div class="drone-card">
+          <span class="drone-tag tag-entry">性价比之王</span>
+          <div class="drone-name">DJI Mini 4K</div>
+          <div class="drone-price">¥2,399 <small>起</small></div>
+          <ul class="specs">
+            <li>相机<span class="spec-val">1/2.3英寸 12MP</span></li>
+            <li>视频<span class="spec-val">4K/30fps</span></li>
+            <li>续航<span class="spec-val">31分钟</span></li>
+            <li>重量<span class="spec-val">249g</span></li>
+            <li>特点<span class="spec-val">三轴云台、抗风5级、一键返航</span></li>
+          </ul>
+        </div>
+        <div class="drone-card">
+          <span class="drone-tag tag-entry">DIY入门</span>
+          <div class="drone-name">自组3寸穿越机</div>
+          <div class="drone-price">¥2,500 – 4,000</div>
+          <ul class="specs">
+            <li>飞控<span class="spec-val">F405 AIO</span></li>
+            <li>图传<span class="spec-val">模拟/数字可选</span></li>
+            <li>续航<span class="spec-val">5-8分钟</span></li>
+            <li>重量<span class="spec-val">150-250g</span></li>
+            <li>特点<span class="spec-val">可维修、可升级、学习价值高</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 进阶级 -->
+    <div class="cat-section reveal delay-2">
+      <div class="cat-header">
+        <span class="cat-icon">🔵</span>
+        <h2>进阶级</h2>
+        <span class="cat-range">¥5,000 – 15,000</span>
+      </div>
+      <div class="drone-grid">
+        <div class="drone-card">
+          <span class="drone-tag tag-mid">航拍首选</span>
+          <div class="drone-name">DJI Air 3S</div>
+          <div class="drone-price">¥7,988 <small>起</small></div>
+          <ul class="specs">
+            <li>相机<span class="spec-val">双摄 1英寸+1/1.3英寸</span></li>
+            <li>视频<span class="spec-val">4K/120fps HDR</span></li>
+            <li>续航<span class="spec-val">46分钟</span></li>
+            <li>图传<span class="spec-val">O4 20km</span></li>
+            <li>特点<span class="spec-val">全向避障、夜景优秀、自由竖拍</span></li>
+          </ul>
+        </div>
+        <div class="drone-card">
+          <span class="drone-tag tag-mid">便携旗舰</span>
+          <div class="drone-name">DJI Mini 5 Pro</div>
+          <div class="drone-price">¥5,788 <small>起</small></div>
+          <ul class="specs">
+            <li>相机<span class="spec-val">1英寸 48MP</span></li>
+            <li>视频<span class="spec-val">4K/100fps</span></li>
+            <li>续航<span class="spec-val">34分钟</span></li>
+            <li>重量<span class="spec-val">249g</span></li>
+            <li>特点<span class="spec-val">全向避障、无损竖拍、AI追踪</span></li>
+          </ul>
+        </div>
+        <div class="drone-card">
+          <span class="drone-tag tag-mid">花飞利器</span>
+          <div class="drone-name">自组5寸花飞穿越机</div>
+          <div class="drone-price">¥4,000 – 8,000</div>
+          <ul class="specs">
+            <li>飞控<span class="spec-val">F7 + 60A 电调</span></li>
+            <li>图传<span class="spec-val">DJI O4 / Walksnail</span></li>
+            <li>续航<span class="spec-val">4-7分钟</span></li>
+            <li>速度<span class="spec-val">150km/h+</span></li>
+            <li>特点<span class="spec-val">极致操控、可维修、FPV沉浸感</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 专业级 -->
+    <div class="cat-section reveal delay-3">
+      <div class="cat-header">
+        <span class="cat-icon">🟣</span>
+        <h2>专业级</h2>
+        <span class="cat-range">¥15,000+</span>
+      </div>
+      <div class="drone-grid">
+        <div class="drone-card">
+          <span class="drone-tag tag-pro">专业航拍</span>
+          <div class="drone-name">DJI Mavic 4 Pro</div>
+          <div class="drone-price">¥15,888 <small>起</small></div>
+          <ul class="specs">
+            <li>相机<span class="spec-val">4/3 CMOS Hasselblad</span></li>
+            <li>视频<span class="spec-val">6K/60fps ProRes</span></li>
+            <li>续航<span class="spec-val">43分钟</span></li>
+            <li>图传<span class="spec-val">O4+ 15km</span></li>
+            <li>特点<span class="spec-val">哈苏色彩、多焦段、专业影视级</span></li>
+          </ul>
+        </div>
+        <div class="drone-card">
+          <span class="drone-tag tag-pro">影视旗舰</span>
+          <div class="drone-name">DJI Inspire 4</div>
+          <div class="drone-price">¥40,000 – 80,000</div>
+          <ul class="specs">
+            <li>相机<span class="spec-val">全画幅 8K</span></li>
+            <li>视频<span class="spec-val">8K/75fps RAW</span></li>
+            <li>续航<span class="spec-val">28分钟</span></li>
+            <li>重量<span class="spec-val">4kg+</span></li>
+            <li>特点<span class="spec-val">可换镜头、双人操作、影视剧组标配</span></li>
+          </ul>
+        </div>
+        <div class="drone-card">
+          <span class="drone-tag tag-pro">农业植保</span>
+          <div class="drone-name">DJI Agras T60</div>
+          <div class="drone-price">¥45,000 – 60,000</div>
+          <ul class="specs">
+            <li>载荷<span class="spec-val">60kg喷洒 / 70kg播撒</span></li>
+            <li>效率<span class="spec-val">20公顷/小时</span></li>
+            <li>续航<span class="spec-val">15分钟满载</span></li>
+            <li>特点<span class="spec-val">RTK定位、地形跟随、全自动作业</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Price Note -->
+    <div class="price-note reveal">
+      <h3>📌 买前必读</h3>
+      <ul>
+        <li>以上价格为官方标配（不含随心换/保险），畅飞套装通常贵 30-50%</li>
+        <li>穿越机价格不含遥控器、眼镜、电池、充电器，全套入门约需额外 ¥3,000-8,000</li>
+        <li>二手市场可省 20-40%，但需注意电池循环次数和炸机历史</li>
+        <li>大疆新品发布通常在 4-5 月和 9-10 月，发布后旧款降价明显</li>
+        <li>2026年 250g 以下无人机仍无需实名登记，但需遵守禁飞区规定</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>🛸 DroneLab 无人机一站式导航平台</p>
+  <p style="margin-top:0.3rem;">价格仅供参考 · 以官方渠道实时价格为准 · <a href="/drone-lab/">返回首页</a></p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

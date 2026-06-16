@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>无人机考证全攻略 — DroneLab</title>
+<meta name="description" content="2026年无人机考证全攻略：CAAC/AOPA/UTC/ALPA四大证书对比，费用、时长、含金量、避坑指南，手把手教你选对证。">
+<meta name="keywords" content="无人机考证,CAAC无人机执照,AOPA,UTC,ALPA,无人机证怎么考,无人机考证费用,无人机考证避坑">
+<style>
+:root {
+  --bg: #000000; --surface: #111111; --card: #161616; --border: #222222;
+  --border-hover: #333333; --text: #f5f5f7; --text2: #86868b; --text3: #6e6e73;
+  --accent: #0071e3; --accent-light: #2997ff; --accent-glow: rgba(0,113,227,0.15);
+  --green: #30d158; --orange: #ff9f0a; --red: #ff453a; --purple: #bf5af2;
+  --radius: 20px; --radius-sm: 12px; --transition: 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; -webkit-font-smoothing:antialiased; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden;
+}
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:rgba(0,0,0,0.82); backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+nav .nav-inner {
+  max-width:1200px; margin:0 auto; display:flex; align-items:center;
+  justify-content:space-between; height:52px; padding:0 2rem;
+}
+nav .logo {
+  font-size:1.2rem; font-weight:700; color:var(--text);
+  text-decoration:none; display:flex; align-items:center; gap:10px; letter-spacing:-0.02em;
+}
+nav .logo svg { width:28px; height:28px; }
+nav .logo span { background:linear-gradient(135deg, var(--accent-light), #5e5ce6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+nav .links { display:flex; gap:2rem; list-style:none; align-items:center; }
+nav .links a { color:var(--text2); text-decoration:none; font-size:0.82rem; font-weight:450; transition:color 0.2s; letter-spacing:-0.01em; }
+nav .links a:hover { color:var(--text); }
+
+section { padding:6rem 2rem 4rem; }
+.section-inner { max-width:1100px; margin:0 auto; }
+.section-label { display:inline-block; font-size:0.75rem; font-weight:600; color:var(--accent-light); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.8rem; }
+.section-title { font-size:2.4rem; font-weight:700; letter-spacing:-0.03em; margin-bottom:0.8rem; line-height:1.15; }
+.section-desc { color:var(--text2); font-size:1.05rem; margin-bottom:3rem; max-width:600px; line-height:1.55; }
+
+/* Comparison Table */
+.comp-table { width:100%; border-collapse:collapse; margin-bottom:3rem; border-radius:var(--radius); overflow:hidden; border:1px solid var(--border); }
+.comp-table th { background:var(--surface); color:var(--text); font-size:0.82rem; font-weight:600; padding:1rem 1rem; text-align:center; border-bottom:1px solid var(--border); }
+.comp-table th:first-child { text-align:left; }
+.comp-table td { padding:0.9rem 1rem; font-size:0.85rem; border-bottom:1px solid var(--border); color:var(--text2); text-align:center; }
+.comp-table td:first-child { text-align:left; font-weight:600; color:var(--text); }
+.comp-table tr:last-child td { border-bottom:none; }
+.comp-table tr:hover td { background:rgba(255,255,255,0.02); }
+.comp-table .best { color:var(--green); font-weight:600; }
+.comp-table .star { color:var(--orange); }
+.comp-table .rec { background:rgba(0,113,227,0.06); }
+
+/* Process Steps */
+.process-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:1.2rem; margin-bottom:3rem; }
+.process-card {
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:1.8rem; text-align:center; position:relative; transition:all var(--transition);
+}
+.process-card:hover { transform:translateY(-4px); border-color:var(--border-hover); }
+.process-card .step-num {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:40px; height:40px; border-radius:50%;
+  background:var(--accent); color:#fff; font-size:1.1rem; font-weight:700; margin-bottom:1rem;
+}
+.process-card h3 { font-size:1rem; font-weight:600; margin-bottom:0.5rem; }
+.process-card p { color:var(--text2); font-size:0.84rem; line-height:1.5; }
+
+/* Accordion */
+.accordion { margin-bottom:3rem; }
+.accordion-item { border:1px solid var(--border); border-radius:var(--radius); margin-bottom:0.8rem; overflow:hidden; background:var(--card); }
+.accordion-header {
+  padding:1.2rem 1.5rem; cursor:pointer; display:flex; align-items:center; justify-content:space-between;
+  font-size:1rem; font-weight:600; transition:background 0.2s; user-select:none;
+}
+.accordion-header:hover { background:rgba(255,255,255,0.02); }
+.accordion-header .acc-icon { font-size:1.2rem; transition:transform 0.3s; color:var(--text3); }
+.accordion-item.open .accordion-header .acc-icon { transform:rotate(45deg); }
+.accordion-body { max-height:0; overflow:hidden; transition:max-height 0.4s ease; }
+.accordion-item.open .accordion-body { max-height:800px; }
+.accordion-body-inner { padding:0 1.5rem 1.5rem; color:var(--text2); font-size:0.9rem; line-height:1.7; }
+.accordion-body-inner ul { padding-left:1.2rem; }
+.accordion-body-inner li { margin-bottom:0.4rem; }
+
+/* Scam Cards */
+.scam-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:1rem; margin-bottom:3rem; }
+.scam-card {
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:1.5rem; border-left:3px solid var(--red); transition:all var(--transition);
+}
+.scam-card:hover { transform:translateY(-3px); border-color:var(--border-hover); }
+.scam-card h3 { font-size:1rem; font-weight:600; color:var(--red); margin-bottom:0.5rem; }
+.scam-card p { color:var(--text2); font-size:0.85rem; line-height:1.5; }
+
+/* Tip Box */
+.tip-box {
+  background:rgba(0,113,227,0.06); border:1px solid rgba(0,113,227,0.15);
+  border-radius:var(--radius); padding:1.5rem; margin-bottom:3rem;
+}
+.tip-box h3 { font-size:1rem; font-weight:600; margin-bottom:0.8rem; color:var(--accent-light); }
+.tip-box ul { list-style:none; }
+.tip-box ul li { padding:0.3rem 0; color:var(--text2); font-size:0.88rem; }
+.tip-box ul li::before { content:'✅'; margin-right:8px; }
+
+footer { text-align:center; padding:3rem 2rem; border-top:1px solid var(--border); color:var(--text3); font-size:0.8rem; }
+footer a { color:var(--text2); text-decoration:none; }
+footer a:hover { color:var(--text); }
+
+.reveal { opacity:0; transform:translateY(30px); transition:all 0.7s cubic-bezier(0.25, 0.1, 0.25, 1); }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.delay-1 { transition-delay:0.1s; } .delay-2 { transition-delay:0.2s; } .delay-3 { transition-delay:0.3s; }
+
+@media (max-width:768px) {
+  nav .links { display:none; }
+  section { padding:5rem 1.2rem 3rem; }
+  .section-title { font-size:1.8rem; }
+  .process-grid { grid-template-columns:1fr 1fr; }
+  .comp-table { font-size:0.72rem; }
+  .comp-table th, .comp-table td { padding:0.6rem 0.5rem; }
+  .scam-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/drone-lab/" class="logo">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path d="M16 2L6 12h6v6h8v-6h6L16 2z" fill="url(#logo-grad)"/>
+        <rect x="13" y="18" width="6" height="4" rx="1" fill="url(#logo-grad)"/>
+        <rect x="11" y="22" width="10" height="2" rx="1" fill="url(#logo-grad)"/>
+        <circle cx="8" cy="25" r="2" fill="url(#logo-grad)"/>
+        <circle cx="24" cy="25" r="2" fill="url(#logo-grad)"/>
+        <defs><linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#2997ff"/><stop offset="1" stop-color="#5e5ce6"/></linearGradient></defs>
+      </svg>
+      <span>DroneLab</span>
+    </a>
+    <ul class="links">
+      <li><a href="/drone-lab/">首页</a></li>
+      <li><a href="price.html">价格</a></li>
+      <li><a href="license.html">考证</a></li>
+      <li><a href="recommend.html">推荐</a></li>
+      <li><a href="about.html">关于</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section>
+  <div class="section-inner">
+    <div class="section-label reveal">📜 考证攻略</div>
+    <h1 class="section-title reveal">无人机考证全攻略</h1>
+    <p class="section-desc reveal">CAAC、AOPA、UTC、ALPA 四大证书怎么选？费用多少？哪个含金量最高？一文讲透。</p>
+
+    <!-- Comparison Table -->
+    <h2 style="font-size:1.4rem;font-weight:700;margin-bottom:1.2rem;" class="reveal">📊 四大证书对比</h2>
+    <div class="reveal delay-1" style="overflow-x:auto;">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>对比维度</th>
+            <th style="color:var(--accent-light);">CAAC 执照</th>
+            <th>AOPA 合格证</th>
+            <th>UTC 合格证</th>
+            <th>ALPA 合格证</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>发证机构</td>
+            <td>中国民航局</td>
+            <td>中国航空器拥有者协会</td>
+            <td>大疆慧飞</td>
+            <td>中国民航飞行员协会</td>
+          </tr>
+          <tr>
+            <td>法律效力</td>
+            <td class="best">⭐ 唯一法定执照</td>
+            <td>行业认可</td>
+            <td>大疆体系认可</td>
+            <td>行业认可</td>
+          </tr>
+          <tr>
+            <td>培训费用</td>
+            <td>¥8,000 – 15,000</td>
+            <td>¥6,000 – 12,000</td>
+            <td>¥2,800 – 5,000</td>
+            <td>¥3,000 – 6,000</td>
+          </tr>
+          <tr>
+            <td>培训时长</td>
+            <td>25-30天</td>
+            <td>15-20天</td>
+            <td>3-7天</td>
+            <td>7-15天</td>
+          </tr>
+          <tr>
+            <td>考试难度</td>
+            <td class="star">⭐⭐⭐⭐⭐</td>
+            <td class="star">⭐⭐⭐⭐</td>
+            <td class="star">⭐⭐</td>
+            <td class="star">⭐⭐⭐</td>
+          </tr>
+          <tr>
+            <td>理论考试</td>
+            <td>100题/120分钟</td>
+            <td>100题/120分钟</td>
+            <td>在线考试</td>
+            <td>在线考试</td>
+          </tr>
+          <tr>
+            <td>实操考试</td>
+            <td>360°自旋+水平8字</td>
+            <td>360°自旋+水平8字</td>
+            <td>基础飞行动作</td>
+            <td>基础飞行动作</td>
+          </tr>
+          <tr>
+            <td>有效期</td>
+            <td>6年（每2年审验）</td>
+            <td>2年</td>
+            <td>2年</td>
+            <td>2年</td>
+          </tr>
+          <tr>
+            <td>适合人群</td>
+            <td>职业飞手、商业运营</td>
+            <td>航拍从业者</td>
+            <td>大疆用户、快速拿证</td>
+            <td>入门过渡</td>
+          </tr>
+          <tr class="rec">
+            <td>推荐指数</td>
+            <td class="best">⭐⭐⭐⭐⭐</td>
+            <td>⭐⭐⭐⭐</td>
+            <td>⭐⭐⭐</td>
+            <td>⭐⭐</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Process -->
+    <h2 style="font-size:1.4rem;font-weight:700;margin-bottom:1.2rem;" class="reveal">📋 考证流程</h2>
+    <div class="process-grid reveal delay-1">
+      <div class="process-card">
+        <div class="step-num">1</div>
+        <h3>报名</h3>
+        <p>选择培训机构，提交身份证、体检证明（Ⅱ类体检）、白底证件照。建议实地考察后再交费。</p>
+      </div>
+      <div class="process-card">
+        <div class="step-num">2</div>
+        <h3>培训</h3>
+        <p>理论课（航空法规、气象、飞行原理）+ 模拟器 + 实操飞行。CAAC 要求 ≥ 44 小时飞行训练。</p>
+      </div>
+      <div class="process-card">
+        <div class="step-num">3</div>
+        <h3>考试</h3>
+        <p>理论机考（70分及格）+ 实操考核（360°自旋、水平8字）+ 口试。CAAC 理论需 80 分及格。</p>
+      </div>
+      <div class="process-card">
+        <div class="step-num">4</div>
+        <h3>拿证</h3>
+        <p>考试通过后 15-30 个工作日下发电子证。CAAC 执照在 UOM 平台可查，全国通用。</p>
+      </div>
+    </div>
+
+    <!-- FAQ Accordion -->
+    <h2 style="font-size:1.4rem;font-weight:700;margin-bottom:1.2rem;" class="reveal">❓ 常见问题</h2>
+    <div class="accordion reveal delay-1">
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="this.parentElement.classList.toggle('open')">
+          <span>我需要考证吗？什么情况下必须考？</span>
+          <span class="acc-icon">+</span>
+        </div>
+        <div class="accordion-body"><div class="accordion-body-inner">
+          <p><strong>必须考证的情况：</strong></p>
+          <ul>
+            <li>从事商业运营（航拍接单、植保作业、测绘等）</li>
+            <li>飞行重量 ≥ 7kg 的无人机</li>
+            <li>在管制空域内飞行</li>
+          </ul>
+          <p style="margin-top:0.8rem;"><strong>可以不考证的情况：</strong></p>
+          <ul>
+            <li>个人娱乐飞行（250g-7kg 需实名登记）</li>
+            <li>重量 < 250g 的微型无人机（如 DJI Neo/Mini 系列）</li>
+            <li>在适飞空域内飞行</li>
+          </ul>
+          <p style="margin-top:0.8rem;color:var(--orange);">⚠️ 但注意：即使不需要证，商业行为无证被查到仍可能被处罚。建议从业者都考一个。</p>
+        </div></div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="this.parentElement.classList.toggle('open')">
+          <span>CAAC 和 AOPA 到底有什么区别？</span>
+          <span class="acc-icon">+</span>
+        </div>
+        <div class="accordion-body"><div class="accordion-body-inner">
+          <p>简单说：<strong>CAAC 是官方执照，AOPA 是行业证书。</strong></p>
+          <ul>
+            <li>CAAC 由民航局直接颁发，具有法律效力，是从事商业飞行的法定证件</li>
+            <li>AOPA 由行业协会颁发，2018年前曾代民航局管理，现已移交</li>
+            <li>现在考 CAAC 执照的同时会获得 AOPA 合格证（一考双证）</li>
+            <li>如果你要从事商业飞行，直接考 CAAC，不要只考 AOPA</li>
+          </ul>
+        </div></div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="this.parentElement.classList.toggle('open')">
+          <span>考证需要什么条件？</span>
+          <span class="acc-icon">+</span>
+        </div>
+        <div class="accordion-body"><div class="accordion-body-inner">
+          <ul>
+            <li>年满 16 周岁（CAAC 要求 16 岁，AOPA 要求 18 岁）</li>
+            <li>初中及以上文化程度</li>
+            <li>无犯罪记录</li>
+            <li>通过民航局认可的 Ⅱ 级体检（矫正视力 1.0 以上，无色盲色弱）</li>
+            <li>会基本电脑操作（理论考试为机考）</li>
+          </ul>
+        </div></div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="this.parentElement.classList.toggle('open')">
+          <span>视距内和超视距有什么区别？</span>
+          <span class="acc-icon">+</span>
+        </div>
+        <div class="accordion-body"><div class="accordion-body-inner">
+          <ul>
+            <li><strong>视距内驾驶员：</strong>飞行范围在目视距离内（约 500m），培训 25 天，费用较低。适合航拍、巡检等常规作业。</li>
+            <li><strong>超视距驾驶员（机长）：</strong>可飞超视距范围，培训 30 天，需考地面站操作。适合测绘、物流、远距离作业。费用高约 2000-3000 元。</li>
+          </ul>
+          <p style="margin-top:0.8rem;">建议：先考视距内，有需求再升级超视距。视距内满足 90% 的商业场景。</p>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- 避坑指南 -->
+    <h2 style="font-size:1.4rem;font-weight:700;margin-bottom:1.2rem;" class="reveal">🚨 避坑指南</h2>
+    <div class="scam-grid reveal delay-1">
+      <div class="scam-card">
+        <h3>🕳️ 包过骗局</h3>
+        <p>声称"交钱就能过""内部关系包拿证"。CAAC 考试全程录像，理论机考全国统一系统，不存在包过。正规机构通过率约 85-95%，说 100% 的请警惕。</p>
+      </div>
+      <div class="scam-card">
+        <h3>🕳️ 低价陷阱</h3>
+        <p>报价远低于市场价（如 CAAC 报价 3000 元），后期加收"考试费""补考费""器材费"。报名前问清楚：费用是否包含考试费、补考是否另收费、是否包含教材。</p>
+      </div>
+      <div class="scam-card">
+        <h3>🕳️ 假证骗局</h3>
+        <p>发的证不是 CAAC 执照，而是某公司/某协会自己印的"证书"，没有任何法律效力。CAAC 执照可在 UOM 平台（uom.caac.gov.cn）查询真伪。</p>
+      </div>
+      <div class="scam-card">
+        <h3>🕳️ 速成骗局</h3>
+        <p>声称"3天拿证""7天速成"。CAAC 法定培训时长 44 小时起，不可能几天完成。速成班教学质量堪忧，考试通过率低。</p>
+      </div>
+      <div class="scam-card">
+        <h3>🕳️ 挂靠骗局</h3>
+        <p>声称"考证后帮你挂靠公司，每月躺赚"。无人机执照不像建造师证可以挂靠，不存在这种操作。这是骗你交高价培训费的套路。</p>
+      </div>
+      <div class="scam-card">
+        <h3>🕳️ 捆绑销售</h3>
+        <p>强制购买指定品牌无人机或配件，价格远高于市场价。正规培训机构不强制购买设备，通常提供训练机。</p>
+      </div>
+    </div>
+
+    <!-- Tips -->
+    <div class="tip-box reveal">
+      <h3>✅ 选培训机构的 5 个建议</h3>
+      <ul>
+        <li>在 UOM 平台查询机构是否具备 CAAC 认证培训资质</li>
+        <li>实地考察训练场地和设备，不要只看宣传资料</li>
+        <li>问清楚总费用包含什么：培训费、考试费、补考费、教材费</li>
+        <li>了解往期通过率和学员评价，最好找考过的朋友推荐</li>
+        <li>签正规培训合同，保留缴费凭证</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>🛸 DroneLab 无人机一站式导航平台</p>
+  <p style="margin-top:0.3rem;">信息仅供参考 · 以官方最新政策为准 · <a href="/drone-lab/">返回首页</a></p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

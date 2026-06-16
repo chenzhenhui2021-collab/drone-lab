@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>飞手实战：故障排查 & 维修保养 — DroneLab</title>
+<meta name="description" content="无人机飞手实战指南：飞行前检查清单、常见故障速查表、安全注意事项（禁飞区/天气/电池）、维修费用参考，保障飞行安全。">
+<meta name="keywords" content="无人机故障排查,无人机维修,无人机保养,飞行前检查,无人机安全,禁飞区">
+<style>
+:root {
+  --bg: #000000; --surface: #111111; --card: #161616; --border: #222222;
+  --border-hover: #333333; --text: #f5f5f7; --text2: #86868b; --text3: #6e6e73;
+  --accent: #0071e3; --accent-light: #2997ff; --accent-glow: rgba(0,113,227,0.15);
+  --green: #30d158; --orange: #ff9f0a; --red: #ff453a; --purple: #bf5af2;
+  --radius: 20px; --radius-sm: 12px; --transition: 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; -webkit-font-smoothing:antialiased; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden;
+}
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:rgba(0,0,0,0.82); backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+nav .nav-inner {
+  max-width:1200px; margin:0 auto; display:flex; align-items:center;
+  justify-content:space-between; height:52px; padding:0 2rem;
+}
+nav .logo {
+  font-size:1.2rem; font-weight:700; color:var(--text);
+  text-decoration:none; display:flex; align-items:center; gap:10px; letter-spacing:-0.02em;
+}
+nav .logo svg { width:28px; height:28px; }
+nav .logo span { background:linear-gradient(135deg, var(--accent-light), #5e5ce6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+nav .links { display:flex; gap:2rem; list-style:none; align-items:center; }
+nav .links a { color:var(--text2); text-decoration:none; font-size:0.82rem; font-weight:450; transition:color 0.2s; letter-spacing:-0.01em; }
+nav .links a:hover { color:var(--text); }
+
+section { padding:6rem 2rem 4rem; }
+.section-inner { max-width:1100px; margin:0 auto; }
+.section-label { display:inline-block; font-size:0.75rem; font-weight:600; color:var(--accent-light); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.8rem; }
+.section-title { font-size:2.4rem; font-weight:700; letter-spacing:-0.03em; margin-bottom:0.8rem; line-height:1.15; }
+.section-desc { color:var(--text2); font-size:1.05rem; margin-bottom:3rem; max-width:600px; line-height:1.55; }
+h2 { font-size:1.4rem; font-weight:700; margin-bottom:1.2rem; }
+
+/* Checklist */
+.checklist { list-style:none; margin-bottom:3rem; }
+.checklist li {
+  display:flex; align-items:flex-start; gap:12px;
+  padding:0.9rem 1.2rem; margin-bottom:0.5rem;
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius-sm);
+  font-size:0.9rem; color:var(--text2); transition:all 0.2s;
+}
+.checklist li:hover { border-color:var(--border-hover); }
+.checklist li .ck-icon { font-size:1.2rem; flex-shrink:0; margin-top:2px; }
+.checklist li strong { color:var(--text); }
+
+/* Quick-ref Table */
+.quick-table { width:100%; border-collapse:collapse; margin-bottom:3rem; border-radius:var(--radius); overflow:hidden; border:1px solid var(--border); }
+.quick-table th { background:var(--surface); color:var(--text); font-size:0.82rem; font-weight:600; padding:1rem 1rem; text-align:left; border-bottom:1px solid var(--border); }
+.quick-table td { padding:0.9rem 1rem; font-size:0.85rem; border-bottom:1px solid var(--border); color:var(--text2); }
+.quick-table tr:last-child td { border-bottom:none; }
+.quick-table tr:hover td { background:rgba(255,255,255,0.02); }
+.quick-table .urgent { color:var(--red); font-weight:600; }
+.quick-table .warn { color:var(--orange); font-weight:600; }
+.quick-table .ok { color:var(--green); }
+
+/* Safety Cards */
+.safety-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:1rem; margin-bottom:3rem; }
+.safety-card {
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:1.5rem; transition:all var(--transition);
+}
+.safety-card:hover { transform:translateY(-3px); border-color:var(--border-hover); }
+.safety-card .safety-icon { font-size:2rem; margin-bottom:0.8rem; }
+.safety-card h3 { font-size:1.05rem; font-weight:600; margin-bottom:0.5rem; }
+.safety-card ul { list-style:none; }
+.safety-card ul li { padding:0.3rem 0; color:var(--text2); font-size:0.85rem; }
+.safety-card ul li::before { content:'•'; color:var(--accent-light); margin-right:8px; }
+
+/* Repair Table */
+.repair-table { width:100%; border-collapse:collapse; margin-bottom:3rem; border-radius:var(--radius); overflow:hidden; border:1px solid var(--border); }
+.repair-table th { background:var(--surface); color:var(--text); font-size:0.82rem; font-weight:600; padding:1rem 1rem; text-align:left; border-bottom:1px solid var(--border); }
+.repair-table td { padding:0.9rem 1rem; font-size:0.85rem; border-bottom:1px solid var(--border); color:var(--text2); }
+.repair-table tr:last-child td { border-bottom:none; }
+.repair-table tr:hover td { background:rgba(255,255,255,0.02); }
+
+/* Link Card */
+.link-card {
+  display:flex; align-items:center; gap:1rem;
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:1.5rem; text-decoration:none; color:var(--text); transition:all var(--transition);
+  margin-bottom:3rem;
+}
+.link-card:hover { border-color:var(--accent); transform:translateY(-3px); }
+.link-card .link-icon { font-size:2rem; }
+.link-card .link-info h3 { font-size:1.1rem; font-weight:600; margin-bottom:0.3rem; }
+.link-card .link-info p { color:var(--text2); font-size:0.85rem; }
+.link-card .link-arrow { color:var(--accent-light); font-size:1.5rem; margin-left:auto; }
+
+footer { text-align:center; padding:3rem 2rem; border-top:1px solid var(--border); color:var(--text3); font-size:0.8rem; }
+footer a { color:var(--text2); text-decoration:none; }
+footer a:hover { color:var(--text); }
+
+.reveal { opacity:0; transform:translateY(30px); transition:all 0.7s cubic-bezier(0.25, 0.1, 0.25, 1); }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.delay-1 { transition-delay:0.1s; } .delay-2 { transition-delay:0.2s; } .delay-3 { transition-delay:0.3s; }
+
+@media (max-width:768px) {
+  nav .links { display:none; }
+  section { padding:5rem 1.2rem 3rem; }
+  .section-title { font-size:1.8rem; }
+  .safety-grid { grid-template-columns:1fr; }
+  .quick-table, .repair-table { font-size:0.72rem; }
+  .quick-table th, .quick-table td, .repair-table th, .repair-table td { padding:0.6rem 0.5rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/drone-lab/" class="logo">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path d="M16 2L6 12h6v6h8v-6h6L16 2z" fill="url(#logo-grad)"/>
+        <rect x="13" y="18" width="6" height="4" rx="1" fill="url(#logo-grad)"/>
+        <rect x="11" y="22" width="10" height="2" rx="1" fill="url(#logo-grad)"/>
+        <circle cx="8" cy="25" r="2" fill="url(#logo-grad)"/>
+        <circle cx="24" cy="25" r="2" fill="url(#logo-grad)"/>
+        <defs><linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#2997ff"/><stop offset="1" stop-color="#5e5ce6"/></linearGradient></defs>
+      </svg>
+      <span>DroneLab</span>
+    </a>
+    <ul class="links">
+      <li><a href="/drone-lab/">首页</a></li>
+      <li><a href="troubleshoot.html">故障排查</a></li>
+      <li><a href="pilot.html">飞手实战</a></li>
+      <li><a href="learn.html">深度学习</a></li>
+      <li><a href="about.html">关于</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section>
+  <div class="section-inner">
+    <div class="section-label reveal">🔧 飞手实战</div>
+    <h1 class="section-title reveal">故障排查 & 维修保养</h1>
+    <p class="section-desc reveal">飞行前检查、常见故障速查、安全注意事项、维修费用参考。安全飞行，从每一次检查开始。</p>
+
+    <!-- Link to Troubleshoot -->
+    <a href="troubleshoot.html" class="link-card reveal delay-1">
+      <span class="link-icon">🔍</span>
+      <div class="link-info">
+        <h3>交互式故障排查决策树</h3>
+        <p>炸机了？图传卡？三步定位问题，精准排查方案</p>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+
+    <!-- 飞行前检查清单 -->
+    <h2 class="reveal">✅ 飞行前检查清单</h2>
+    <ul class="checklist reveal delay-1">
+      <li><span class="ck-icon">🔋</span><span><strong>电池检查：</strong>确认电池满电、无鼓包、无破损。检查电池仓卡扣是否锁紧。单片电压 ≥ 3.8V。</span></li>
+      <li><span class="ck-icon">🔩</span><span><strong>桨叶检查：</strong>桨叶无裂纹、无变形、安装方向正确（CW/CCW）。螺丝拧紧但不过力。</span></li>
+      <li><span class="ck-icon">📡</span><span><strong>天线检查：</strong>图传天线和接收机天线拧紧，方向正确。天线无弯折、无破损。</span></li>
+      <li><span class="ck-icon">📷</span><span><strong>镜头检查：</strong>镜头清洁无污渍，云台卡扣已取下，云台运动顺畅无阻碍。</span></li>
+      <li><span class="ck-icon">🛰️</span><span><strong>GPS检查：</strong>搜星 ≥ 10 颗，HDOP < 1.5，返航点已记录。等待"返航点已刷新"提示。</span></li>
+      <li><span class="ck-icon">🧭</span><span><strong>罗盘检查：</strong>无罗盘错误提示，IMU 数值正常。新场地建议重新校准。</span></li>
+      <li><span class="ck-icon">🎮</span><span><strong>遥控器检查：</strong>电量充足，摇杆回中正常，各开关位置正确（如飞行模式开关）。</span></li>
+      <li><span class="ck-icon">🌤️</span><span><strong>环境检查：</strong>确认天气状况（风速、能见度），检查飞行区域是否在禁飞区外，观察周边障碍物。</span></li>
+      <li><span class="ck-icon">📱</span><span><strong>App检查：</strong>固件最新版本，地图已缓存，飞行记录开启。</span></li>
+      <li><span class="ck-icon">🆘</span><span><strong>应急检查：</strong>确认失控行为设置（返航/悬停/降落），返航高度高于周边最高障碍物。</span></li>
+    </ul>
+
+    <!-- 常见故障速查表 -->
+    <h2 class="reveal">⚡ 常见故障速查表</h2>
+    <div class="reveal delay-1" style="overflow-x:auto;">
+      <table class="quick-table">
+        <thead>
+          <tr><th>故障现象</th><th>可能原因</th><th>紧急程度</th><th>快速处理</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>起飞就翻</td><td>桨装反 / 电机转向错</td><td class="urgent">🔴 立即停飞</td><td>检查桨方向→Betaflight电机测试</td></tr>
+          <tr><td>图传雪花</td><td>天线松动 / 频道干扰</td><td class="warn">🟡 注意</td><td>拧紧天线→切换频道</td></tr>
+          <tr><td>图传黑屏</td><td>摄像头排线松 / 未上电</td><td class="urgent">🔴 紧急</td><td>检查排线→确认图传发热</td></tr>
+          <tr><td>搜不到星</td><td>GPS遮挡 / 冷启动</td><td class="warn">🟡 注意</td><td>移到开阔地→等待3分钟</td></tr>
+          <tr><td>悬停漂移</td><td>罗盘干扰 / GPS信号差</td><td class="warn">🟡 注意</td><td>重新校准罗盘→检查GPS</td></tr>
+          <tr><td>续航骤减</td><td>电池老化 / 低温</td><td class="ok">🟢 提醒</td><td>预热电池→检查循环次数</td></tr>
+          <tr><td>电机异响</td><td>轴承磨损 / 进沙</td><td class="warn">🟡 注意</td><td>手转检查→更换轴承</td></tr>
+          <tr><td>无法解锁</td><td>电压低 / 传感器异常</td><td class="urgent">🔴 停飞</td><td>检查电压→Betaflight查看flag</td></tr>
+          <tr><td>遥控失控</td><td>天线方向 / 超出距离</td><td class="urgent">🔴 紧急</td><td>举高遥控器→触发返航</td></tr>
+          <tr><td>冒烟烧焦</td><td>短路 / 极性接反</td><td class="urgent">🔴 立即断电</td><td>断电池→检查短路点</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 安全注意事项 -->
+    <h2 class="reveal">🛡️ 安全注意事项</h2>
+    <div class="safety-grid reveal delay-1">
+      <div class="safety-card">
+        <div class="safety-icon">🚫</div>
+        <h3>禁飞区</h3>
+        <ul>
+          <li>机场净空区（跑道两端20km、两侧10km）</li>
+          <li>军事禁区、政府机关上空</li>
+          <li>人群密集区域（演唱会、体育赛事）</li>
+          <li>国家重点工程、核设施周边</li>
+          <li>临时禁飞区（重大活动期间）</li>
+          <li>使用 DJI Fly / UOM 平台查询实时禁飞区</li>
+        </ul>
+      </div>
+      <div class="safety-card">
+        <div class="safety-icon">🌤️</div>
+        <h3>天气限制</h3>
+        <ul>
+          <li>风速 > 5级（8-10.7m/s）不建议飞行</li>
+          <li>雨天、雪天、大雾禁止飞行</li>
+          <li>能见度 < 500m 禁止飞行</li>
+          <li>温度 < 0°C 电池性能下降 30-50%</li>
+          <li>强磁场区域（高压线、信号塔）远离</li>
+          <li>雷暴天气绝对禁止飞行</li>
+        </ul>
+      </div>
+      <div class="safety-card">
+        <div class="safety-icon">🔋</div>
+        <h3>电池安全</h3>
+        <ul>
+          <li>使用原装充电器，不过充过放</li>
+          <li>存放电压保持在 3.8V/cell（约50-60%）</li>
+          <li>鼓包、破损电池立即停用并回收</li>
+          <li>充电时远离可燃物，有人看管</li>
+          <li>运输时电池与机身分开</li>
+          <li>长期不用每3个月充放电一次</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 维修费用参考 -->
+    <h2 class="reveal">💸 维修费用参考</h2>
+    <div class="reveal delay-1" style="overflow-x:auto;">
+      <table class="repair-table">
+        <thead>
+          <tr><th>维修项目</th><th>DIY 成本</th><th>官方维修</th><th>第三方维修</th><th>难度</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>更换桨叶（一副）</td><td>¥20-80</td><td>¥50-150</td><td>-</td><td>⭐</td></tr>
+          <tr><td>更换电机（单个）</td><td>¥50-200</td><td>¥200-500</td><td>¥100-300</td><td>⭐⭐</td></tr>
+          <tr><td>更换机臂</td><td>¥30-150</td><td>¥300-800</td><td>¥150-400</td><td>⭐⭐⭐</td></tr>
+          <tr><td>更换云台排线</td><td>¥20-50</td><td>¥300-600</td><td>¥150-300</td><td>⭐⭐⭐⭐</td></tr>
+          <tr><td>更换GPS模块</td><td>¥80-300</td><td>¥400-800</td><td>¥200-500</td><td>⭐⭐</td></tr>
+          <tr><td>更换图传模块</td><td>¥200-800</td><td>¥800-2000</td><td>¥400-1000</td><td>⭐⭐⭐</td></tr>
+          <tr><td>更换电池</td><td>¥200-800</td><td>¥400-1200</td><td>-</td><td>⭐</td></tr>
+          <tr><td>云台总成更换</td><td>¥300-1000</td><td>¥1000-3000</td><td>¥500-1500</td><td>⭐⭐⭐⭐</td></tr>
+          <tr><td>飞控板更换</td><td>¥200-600</td><td>¥800-2000</td><td>¥400-1000</td><td>⭐⭐⭐⭐</td></tr>
+          <tr><td>外壳/机身更换</td><td>¥50-300</td><td>¥300-1000</td><td>¥150-500</td><td>⭐⭐⭐</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="color:var(--text2);font-size:0.85rem;margin-bottom:3rem;" class="reveal">※ 以上价格为2026年参考价，实际因机型和地区而异。DJI Care 随心换年费约 ¥500-1500，可覆盖意外损坏。</p>
+  </div>
+</section>
+
+<footer>
+  <p>🛸 DroneLab 无人机一站式导航平台</p>
+  <p style="margin-top:0.3rem;">安全飞行，从每一次检查开始 · <a href="/drone-lab/">返回首页</a></p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

@@ -3,75 +3,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DroneLab — 故障排查决策树</title>
+<title>故障排查决策树 — DroneLab</title>
+<meta name="description" content="无人机故障排查决策树：选择故障类别→匹配具体症状→获取排查方案。起飞问题、飞行中问题、图传问题、GPS问题、上电问题全覆盖。">
+<meta name="keywords" content="无人机故障排查,无人机维修,炸机排查,图传问题,GPS问题,无人机不上电">
 <style>
 :root {
-  --bg: #080c14;
-  --bg2: #0f1520;
-  --card: #151c2a;
-  --border: #1e2a3a;
-  --text: #e2e8f0;
-  --text2: #8899aa;
-  --accent: #00c8ff;
-  --accent2: #7c3aed;
-  --green: #10b981;
-  --orange: #f59e0b;
-  --red: #ef4444;
-  --pink: #ec4899;
-  --radius: 14px;
+  --bg: #000000; --surface: #111111; --card: #161616; --border: #222222;
+  --border-hover: #333333; --text: #f5f5f7; --text2: #86868b; --text3: #6e6e73;
+  --accent: #0071e3; --accent-light: #2997ff; --accent-glow: rgba(0,113,227,0.15);
+  --green: #30d158; --orange: #ff9f0a; --red: #ff453a; --purple: #bf5af2;
+  --radius: 20px; --radius-sm: 12px; --transition: 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 * { margin:0; padding:0; box-sizing:border-box; }
-html { scroll-behavior:smooth; }
+html { scroll-behavior:smooth; -webkit-font-smoothing:antialiased; }
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-  background: var(--bg); color: var(--text); line-height: 1.7;
-  min-height:100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden;
 }
-
-/* Nav — 与 index.html 完全一致 */
 nav {
   position:fixed; top:0; left:0; right:0; z-index:100;
-  background:rgba(8,12,20,0.88); backdrop-filter:blur(20px);
-  border-bottom:1px solid var(--border); padding:0 1.5rem;
+  background:rgba(0,0,0,0.82); backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
 }
-nav .inner { max-width:1200px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; height:58px; }
-nav .logo { font-size:1.25rem; font-weight:700; color:var(--accent); display:flex; align-items:center; gap:8px; text-decoration:none; }
-nav .logo span { font-size:1.4rem; }
-nav .links { display:flex; gap:1.5rem; list-style:none; }
-nav .links a { color:var(--text2); text-decoration:none; font-size:0.88rem; transition:color .2s; }
-nav .links a:hover { color:var(--accent); }
+nav .nav-inner {
+  max-width:1200px; margin:0 auto; display:flex; align-items:center;
+  justify-content:space-between; height:52px; padding:0 2rem;
+}
+nav .logo {
+  font-size:1.2rem; font-weight:700; color:var(--text);
+  text-decoration:none; display:flex; align-items:center; gap:10px; letter-spacing:-0.02em;
+}
+nav .logo svg { width:28px; height:28px; }
+nav .logo span { background:linear-gradient(135deg, var(--accent-light), #5e5ce6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+nav .links { display:flex; gap:2rem; list-style:none; align-items:center; }
+nav .links a { color:var(--text2); text-decoration:none; font-size:0.82rem; font-weight:450; transition:color 0.2s; letter-spacing:-0.01em; }
+nav .links a:hover { color:var(--text); }
 
-/* Hero — 较短版本 */
-.hero {
-  min-height:30vh; display:flex; align-items:center; justify-content:center;
-  position:relative; overflow:hidden; padding:6rem 1.5rem 2.5rem;
-  background: radial-gradient(ellipse at 50% 20%, rgba(0,200,255,0.06) 0%, transparent 60%),
-              radial-gradient(ellipse at 20% 80%, rgba(124,58,237,0.04) 0%, transparent 50%);
-}
-.hero .grid-bg {
-  position:absolute; inset:0; opacity:0.025;
-  background-image: linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px),
-                    linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-.hero .content { text-align:center; position:relative; z-index:2; max-width:700px; }
-.hero .badge {
-  display:inline-block; padding:5px 16px; border-radius:50px;
-  border:1px solid rgba(0,200,255,0.25); color:var(--accent);
-  font-size:0.82rem; margin-bottom:1.2rem; letter-spacing:0.06em;
-}
-.hero h1 { font-size:clamp(1.8rem, 4vw, 2.8rem); font-weight:800; line-height:1.2; margin-bottom:0.6rem; }
-.hero h1 .grad { background:linear-gradient(135deg, var(--accent), #a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-.hero .sub { font-size:1rem; color:var(--text2); max-width:500px; margin:0 auto; }
-
-/* Section */
-section { padding:2rem 1.5rem 5rem; }
+section { padding:6rem 2rem 4rem; }
 .section-inner { max-width:900px; margin:0 auto; }
+.section-label { display:inline-block; font-size:0.75rem; font-weight:600; color:var(--accent-light); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.8rem; }
+.section-title { font-size:2.4rem; font-weight:700; letter-spacing:-0.03em; margin-bottom:0.8rem; line-height:1.15; }
+.section-desc { color:var(--text2); font-size:1.05rem; margin-bottom:2rem; max-width:600px; line-height:1.55; }
 
-/* 步骤指示器 */
-.steps-bar {
-  display:flex; align-items:center; justify-content:center; margin-bottom:2.5rem;
-}
+/* Steps Bar */
+.steps-bar { display:flex; align-items:center; justify-content:center; margin-bottom:2.5rem; flex-wrap:wrap; gap:8px; }
 .step-dot {
   display:flex; align-items:center; gap:8px;
   padding:8px 18px; border-radius:50px;
@@ -82,34 +58,24 @@ section { padding:2rem 1.5rem 5rem; }
 .step-dot .dot-num {
   display:inline-flex; align-items:center; justify-content:center;
   width:24px; height:24px; border-radius:50%;
-  background:var(--bg2); color:var(--text2); font-size:0.75rem;
+  background:var(--surface); color:var(--text2); font-size:0.75rem;
   transition:all .3s;
 }
-.step-dot + .step-dot { margin-left:8px; }
-.step-dot.active { color:var(--accent); border-color:var(--accent); }
-.step-dot.active .dot-num { background:var(--accent); color:#000; }
+.step-dot.active { color:var(--accent-light); border-color:var(--accent); }
+.step-dot.active .dot-num { background:var(--accent); color:#fff; }
 .step-dot.done { color:var(--green); border-color:var(--green); }
 .step-dot.done .dot-num { background:var(--green); color:#000; }
 
-/* 面板 */
+/* Tree Container */
 .tree-container { position:relative; min-height:300px; }
 .step-panel { display:none; animation: fadeIn .35s ease; }
 .step-panel.active { display:block; }
-@keyframes fadeIn {
-  from { opacity:0; transform:translateY(16px); }
-  to { opacity:1; transform:translateY(0); }
-}
-.step-title {
-  font-size:1.2rem; font-weight:700; margin-bottom:0.3rem;
-  display:flex; align-items:center; gap:10px;
-}
+@keyframes fadeIn { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+.step-title { font-size:1.2rem; font-weight:700; margin-bottom:0.3rem; display:flex; align-items:center; gap:10px; }
 .step-hint { color:var(--text2); font-size:0.88rem; margin-bottom:1.5rem; }
 
-/* 类别卡片网格 */
-.cat-grid {
-  display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));
-  gap:1rem;
-}
+/* Category Grid */
+.cat-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:1rem; }
 .cat-card {
   background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
   padding:1.5rem 1.2rem; text-align:center; cursor:pointer;
@@ -119,9 +85,9 @@ section { padding:2rem 1.5rem 5rem; }
 .cat-card .cat-icon { font-size:2.2rem; margin-bottom:0.5rem; }
 .cat-card h3 { font-size:1rem; margin-bottom:0.25rem; }
 .cat-card p { color:var(--text2); font-size:0.8rem; }
-.cat-card .cat-count { display:inline-block; margin-top:0.5rem; font-size:0.72rem; color:var(--accent); background:rgba(0,200,255,0.08); padding:2px 10px; border-radius:50px; }
+.cat-card .cat-count { display:inline-block; margin-top:0.5rem; font-size:0.72rem; color:var(--accent-light); background:rgba(0,113,227,0.08); padding:2px 10px; border-radius:50px; }
 
-/* 症状按钮列表 */
+/* Symptom List */
 .symptom-list { display:flex; flex-direction:column; gap:0.7rem; }
 .symptom-btn {
   display:flex; align-items:center; gap:12px;
@@ -136,24 +102,18 @@ section { padding:2rem 1.5rem 5rem; }
 .symptom-btn .sym-info .sym-name { font-size:0.95rem; font-weight:600; }
 .symptom-btn .sym-info .sym-brief { font-size:0.8rem; color:var(--text2); font-weight:400; margin-top:1px; }
 .symptom-btn .sym-arrow { color:var(--text2); font-size:0.85rem; transition:all .2s; flex-shrink:0; }
-.symptom-btn:hover .sym-arrow { transform:translateX(4px); color:var(--accent); }
+.symptom-btn:hover .sym-arrow { transform:translateX(4px); color:var(--accent-light); }
 
-/* 排查方案卡片 */
-.result-card {
-  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
-  overflow:hidden;
-}
-.result-header {
-  padding:1.4rem 1.8rem 0.8rem;
-  display:flex; align-items:flex-start; gap:14px;
-}
+/* Result Card */
+.result-card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+.result-header { padding:1.4rem 1.8rem 0.8rem; display:flex; align-items:flex-start; gap:14px; }
 .result-header .rh-icon { font-size:1.8rem; flex-shrink:0; }
 .result-header .rh-text h3 { font-size:1.1rem; margin-bottom:0.15rem; }
-.result-header .rh-text .rh-cat { color:var(--accent); font-size:0.78rem; font-weight:600; letter-spacing:0.05em; }
+.result-header .rh-text .rh-cat { color:var(--accent-light); font-size:0.78rem; font-weight:600; letter-spacing:0.05em; }
 .result-header .rh-text .rh-urgency { font-size:0.78rem; margin-top:4px; display:inline-block; padding:2px 10px; border-radius:50px; }
-.urgency-red { background:rgba(239,68,68,0.12); color:var(--red); }
-.urgency-orange { background:rgba(245,158,11,0.12); color:var(--orange); }
-.urgency-green { background:rgba(16,185,129,0.12); color:var(--green); }
+.urgency-red { background:rgba(255,69,58,0.12); color:var(--red); }
+.urgency-orange { background:rgba(255,159,10,0.12); color:var(--orange); }
+.urgency-green { background:rgba(48,209,88,0.12); color:var(--green); }
 .result-body { padding:0 1.8rem 1.5rem; }
 .result-body .checklist { list-style:none; padding:0; }
 .result-body .checklist li {
@@ -165,18 +125,18 @@ section { padding:2rem 1.5rem 5rem; }
 .result-body .checklist li .ck-num {
   display:inline-flex; align-items:center; justify-content:center;
   min-width:22px; height:22px; border-radius:50%;
-  background:rgba(0,200,255,0.1); color:var(--accent);
+  background:rgba(0,113,227,0.1); color:var(--accent-light);
   font-size:0.72rem; font-weight:700; flex-shrink:0; margin-top:3px;
 }
 .result-body .checklist li strong { color:var(--text); }
 .result-body .tip-box {
-  background:rgba(245,158,11,0.06); border-left:3px solid var(--orange);
+  background:rgba(255,159,10,0.06); border-left:3px solid var(--orange);
   border-radius:0 10px 10px 0; padding:1rem 1.2rem; margin-top:1.2rem;
 }
 .result-body .tip-box h4 { color:var(--orange); font-size:0.85rem; margin-bottom:0.4rem; }
 .result-body .tip-box p { color:var(--text2); font-size:0.84rem; line-height:1.6; }
 
-/* 按钮 */
+/* Buttons */
 .action-row { display:flex; gap:1rem; margin-top:1.8rem; flex-wrap:wrap; }
 .btn-back {
   padding:10px 24px; border-radius:8px; border:1px solid var(--border);
@@ -184,28 +144,29 @@ section { padding:2rem 1.5rem 5rem; }
   font-size:0.9rem; font-family:inherit; transition:all .2s;
   display:inline-flex; align-items:center; gap:6px;
 }
-.btn-back:hover { border-color:var(--accent); color:var(--accent); }
+.btn-back:hover { border-color:var(--accent); color:var(--accent-light); }
 .btn-restart {
   padding:10px 24px; border-radius:8px; border:1px solid var(--accent);
-  background:transparent; color:var(--accent); cursor:pointer;
+  background:transparent; color:var(--accent-light); cursor:pointer;
   font-size:0.9rem; font-family:inherit; transition:all .2s;
   display:inline-flex; align-items:center; gap:6px;
 }
-.btn-restart:hover { background:var(--accent); color:#000; }
+.btn-restart:hover { background:var(--accent); color:#fff; }
 
-/* Footer */
-footer { text-align:center; padding:2rem 1.5rem; border-top:1px solid var(--border); color:var(--text2); font-size:0.82rem; }
+footer { text-align:center; padding:3rem 2rem; border-top:1px solid var(--border); color:var(--text3); font-size:0.8rem; }
+footer a { color:var(--text2); text-decoration:none; }
+footer a:hover { color:var(--text); }
 
-/* Reveal */
-.reveal { opacity:0; transform:translateY(20px); transition:all .5s ease; }
+.reveal { opacity:0; transform:translateY(30px); transition:all 0.7s cubic-bezier(0.25, 0.1, 0.25, 1); }
 .reveal.visible { opacity:1; transform:translateY(0); }
+.delay-1 { transition-delay:0.1s; }
 
 @media (max-width:768px) {
   nav .links { display:none; }
-  section { padding:1.5rem 1rem 3rem; }
+  section { padding:5rem 1.2rem 3rem; }
+  .section-title { font-size:1.8rem; }
   .cat-grid { grid-template-columns:1fr 1fr; }
   .step-dot { padding:6px 12px; font-size:0.75rem; }
-  .step-dot + .step-dot { margin-left:4px; }
   .result-header { flex-direction:column; }
   .action-row { flex-direction:column; }
 }
@@ -216,51 +177,51 @@ footer { text-align:center; padding:2rem 1.5rem; border-top:1px solid var(--bord
 </head>
 <body>
 
-<!-- Nav — 完全复用 index.html 的导航栏 -->
 <nav>
-  <div class="inner">
-    <a href="index.html" class="logo"><span>🛸</span> DroneLab</a>
+  <div class="nav-inner">
+    <a href="/drone-lab/" class="logo">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path d="M16 2L6 12h6v6h8v-6h6L16 2z" fill="url(#logo-grad)"/>
+        <rect x="13" y="18" width="6" height="4" rx="1" fill="url(#logo-grad)"/>
+        <rect x="11" y="22" width="10" height="2" rx="1" fill="url(#logo-grad)"/>
+        <circle cx="8" cy="25" r="2" fill="url(#logo-grad)"/>
+        <circle cx="24" cy="25" r="2" fill="url(#logo-grad)"/>
+        <defs><linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#2997ff"/><stop offset="1" stop-color="#5e5ce6"/></linearGradient></defs>
+      </svg>
+      <span>DroneLab</span>
+    </a>
     <ul class="links">
-      <li><a href="index.html#paths">开始</a></li>
-      <li><a href="index.html#tools">工具箱</a></li>
-      <li><a href="troubleshoot.html" style="color:var(--accent);">故障排查</a></li>
-      <li><a href="index.html#license">考证</a></li>
-      <li><a href="index.html#learn">深度学习</a></li>
+      <li><a href="/drone-lab/">首页</a></li>
+      <li><a href="pilot.html">飞手实战</a></li>
+      <li><a href="troubleshoot.html">故障排查</a></li>
+      <li><a href="learn.html">深度学习</a></li>
+      <li><a href="about.html">关于</a></li>
     </ul>
   </div>
 </nav>
 
-<!-- Hero -->
-<section class="hero">
-  <div class="grid-bg"></div>
-  <div class="content">
-    <div class="badge">🔍 智能故障排查</div>
-    <h1><span class="grad">三步决策树</span> · 精准定位</h1>
-    <p class="sub">选择故障类别 → 匹配具体症状 → 获取排查方案</p>
-  </div>
-</section>
-
-<!-- 决策树主体 -->
 <section>
   <div class="section-inner">
+    <div class="section-label reveal">🔍 智能排查</div>
+    <h1 class="section-title reveal">故障排查决策树</h1>
+    <p class="section-desc reveal">选择故障类别 → 匹配具体症状 → 获取排查方案。三步精准定位问题。</p>
 
-    <!-- 步骤指示器 -->
-    <div class="steps-bar reveal" id="stepsBar">
+    <!-- Steps Bar -->
+    <div class="steps-bar reveal delay-1" id="stepsBar">
       <div class="step-dot active" id="stepDot1"><span class="dot-num">1</span> 选择故障类别</div>
       <div class="step-dot" id="stepDot2"><span class="dot-num">2</span> 选择具体症状</div>
       <div class="step-dot" id="stepDot3"><span class="dot-num">3</span> 排查方案</div>
     </div>
 
     <div class="tree-container">
-
-      <!-- ===== 第一步 ===== -->
+      <!-- Step 1 -->
       <div class="step-panel active" id="step1">
         <div class="step-title">📋 请选择故障类别</div>
         <div class="step-hint">你遇到的是哪一类问题？点击下方卡片选择</div>
         <div class="cat-grid" id="categoryGrid"></div>
       </div>
 
-      <!-- ===== 第二步 ===== -->
+      <!-- Step 2 -->
       <div class="step-panel" id="step2">
         <div class="step-title"><span id="step2Icon">🔧</span> <span id="step2Title">具体症状</span></div>
         <div class="step-hint">请选择最接近你遇到的现象</div>
@@ -268,7 +229,7 @@ footer { text-align:center; padding:2rem 1.5rem; border-top:1px solid var(--bord
         <div class="symptom-list" id="symptomList"></div>
       </div>
 
-      <!-- ===== 第三步 ===== -->
+      <!-- Step 3 -->
       <div class="step-panel" id="step3">
         <div class="step-title"><span id="step3Icon">🔧</span> <span id="step3Title">排查方案</span></div>
         <div class="step-hint" id="step3Hint">按以下步骤逐一排查</div>
@@ -278,469 +239,120 @@ footer { text-align:center; padding:2rem 1.5rem; border-top:1px solid var(--bord
           <button class="btn-restart" onclick="restart()">🔄 重新排查</button>
         </div>
       </div>
-
     </div>
   </div>
 </section>
 
 <footer>
   <p>🛸 DroneLab 无人机一站式导航平台</p>
-  <p style="margin-top:0.3rem;">故障排查仅供参考 · 复杂问题请寻求专业维修 · Built for 小辉 🎭</p>
+  <p style="margin-top:0.3rem;">故障排查仅供参考 · 复杂问题请寻求专业维修 · <a href="/drone-lab/">返回首页</a></p>
 </footer>
 
 <script>
-// ═══════════════════════════════════════════
-// 数据：5 个故障类别，每个类别下有多个症状
-// ═══════════════════════════════════════════
 const DATA = [
   {
-    id: 'takeoff',
-    icon: '🚀',
-    name: '起飞问题',
-    desc: '起飞瞬间或刚离地时出现的异常',
+    id: 'takeoff', icon: '🚀', name: '起飞问题', desc: '起飞瞬间或刚离地时出现的异常',
     symptoms: [
-      {
-        id: 'vibrate', icon: '〰️', name: '起飞抖动 / 不稳',
-        brief: '离地后机身剧烈震动或左右摇摆',
-        urgency: { label: '⚠️ 中等风险', cls: 'urgency-orange' },
-        checks: [
-          '检查桨叶是否变形、破损、有裂纹 — 换一副新桨试试（解决 80% 问题）',
-          '确认桨叶安装方向正确：CW 桨装对角，CCW 桨装另一对角',
-          '检查电机轴承：手转电机听是否有沙沙异响或卡顿',
-          '检查飞控减震球是否老化、开裂、脱落',
-          '检查所有机臂螺丝和电机底座螺丝是否拧紧',
-          '用桨平衡器检查桨叶动平衡，不平衡会产生共振'
-        ],
-        tips: [
-          '高频振动（嗡嗡声）通常来自桨平衡或电机轴承；低频摇摆（左右晃）通常来自 PID 过高',
-          '如果是换了新桨后出现的抖动，先检查桨是否装反了'
-        ]
-      },
-      {
-        id: 'flip', icon: '🔄', name: '起飞就翻 / 侧翻',
-        brief: '推油门后无人机向一侧翻倒',
-        urgency: { label: '🔴 高风险 — 立即停飞', cls: 'urgency-red' },
-        checks: [
-          '桨装反了！检查每个电机上的桨叶方向 — 这是最常见原因',
-          '电机转向错误：拆桨后在 Betaflight 电机页逐一测试每个电机方向',
-          '飞控安装方向错误：飞控板箭头必须指向机头，偏 90° 都不行',
-          '电机序号与飞控输出口不对应：1号右前(CW)、2号左后(CW)、3号左前(CCW)、4号右后(CCW)',
-          '电调协议不匹配：确认电调协议(DShot/OneShot)与飞控设置一致',
-          '陀螺仪方向：检查 IMU 旋转角度设置是否与飞控安装方向匹配'
-        ],
-        tips: [
-          '侧翻 90% 的原因是桨装反或电机转向反了',
-          '不装桨用 Betaflight 电机测试功能逐个确认电机方向'
-        ]
-      },
-      {
-        id: 'no-lift', icon: '⛔', name: '无法起飞 / 油门推不上去',
-        brief: '电机转动但无法离地或飞控不解锁',
-        urgency: { label: '🔴 高风险 — 立即检查', cls: 'urgency-red' },
-        checks: [
-          '电池电压过低 → 飞控限制油门输出，检查单片电压 ≥ 3.7V',
-          '确认飞控已正确解锁（摇杆内八/外八），检查解锁提示音',
-          '检查接收机是否正常对频，遥控器油门通道是否反向',
-          '检查飞控油门行程校准：最小值/最大值范围是否正确',
-          '确认不在"返航""悬停"等限制油门的飞行模式',
-          '螺旋桨规格过小：桨径/螺距太小无法提供足够升力'
-        ],
-        tips: [
-          '在 Betaflight CLI 输入 status 查看 arming disable flags',
-          '用推重比计算器确认总推力/起飞重量 ≥ 1.5'
-        ]
-      },
-      {
-        id: 'yaw-spin', icon: '🌀', name: '起飞偏航 / 自旋',
-        brief: '起飞后无人机原地打转无法锁定航向',
-        urgency: { label: '⚠️ 中等风险', cls: 'urgency-orange' },
-        checks: [
-          '检查所有电机是否正常运转：一个电机不转或转速不足会导致偏航',
-          '检查偏航 PID 值是否过低（锁不住）或过高（震荡）',
-          '检查罗盘是否受干扰：远离金属物体和强磁场重新校准',
-          '检查电机转向：相邻电机必须反向旋转抵消反扭矩',
-          '检查四个桨是否同型号、同尺寸、同螺距'
-        ],
-        tips: [
-          '自旋通常意味着偏航方向力矩不平衡，最可能的原因是一个电机异常',
-          '用手感受起飞瞬间四个电机推力是否一致'
-        ]
-      },
-      {
-        id: 'land-immediately', icon: '⬇️', name: '起飞后立刻降落',
-        brief: '离地后飞控强制降落，无法保持高度',
-        urgency: { label: '⚠️ 中等风险', cls: 'urgency-orange' },
-        checks: [
-          'GPS 搜星不足：部分飞控 GPS 模式要求 ≥ 6 颗星，否则起飞后自动降落',
-          '检查超声波/视觉高度传感器读数是否正常',
-          '飞控检测到电压骤降会触发低电压保护自动降落',
-          '罗盘数据异常 → 飞控认为姿态错误而强制降落',
-          '电调怠速过高 → 飞控误判已落地而执行着陆'
-        ],
-        tips: [
-          '先切到增稳/手动模式试飞，如果正常说明是 GPS 或罗盘的问题',
-          '起飞前确认 GPS 星数 ≥ 10 颗，HDOP < 1.5'
-        ]
-      }
+      { id: 'vibrate', icon: '〰️', name: '起飞抖动 / 不稳', brief: '离地后机身剧烈震动或左右摇摆', urgency: { label: '⚠️ 中等风险', cls: 'urgency-orange' },
+        checks: ['检查桨叶是否变形、破损、有裂纹 — 换一副新桨试试（解决 80% 问题）','确认桨叶安装方向正确：CW 桨装对角，CCW 桨装另一对角','检查电机轴承：手转电机听是否有沙沙异响或卡顿','检查飞控减震球是否老化、开裂、脱落','检查所有机臂螺丝和电机底座螺丝是否拧紧','用桨平衡器检查桨叶动平衡，不平衡会产生共振'],
+        tips: ['高频振动（嗡嗡声）通常来自桨平衡或电机轴承；低频摇摆（左右晃）通常来自 PID 过高','如果是换了新桨后出现的抖动，先检查桨是否装反了'] },
+      { id: 'flip', icon: '🔄', name: '起飞就翻 / 侧翻', brief: '推油门后无人机向一侧翻倒', urgency: { label: '🔴 高风险 — 立即停飞', cls: 'urgency-red' },
+        checks: ['桨装反了！检查每个电机上的桨叶方向 — 这是最常见原因','电机转向错误：拆桨后在 Betaflight 电机页逐一测试每个电机方向','飞控安装方向错误：飞控板箭头必须指向机头，偏 90° 都不行','电机序号与飞控输出口不对应','电调协议不匹配：确认电调协议与飞控设置一致','陀螺仪方向：检查 IMU 旋转角度设置是否与飞控安装方向匹配'],
+        tips: ['侧翻 90% 的原因是桨装反或电机转向反了','不装桨用 Betaflight 电机测试功能逐个确认电机方向'] },
+      { id: 'no-lift', icon: '⛔', name: '无法起飞 / 油门推不上去', brief: '电机转动但无法离地或飞控不解锁', urgency: { label: '🔴 高风险 — 立即检查', cls: 'urgency-red' },
+        checks: ['电池电压过低 → 飞控限制油门输出，检查单片电压 ≥ 3.7V','确认飞控已正确解锁（摇杆内八/外八），检查解锁提示音','检查接收机是否正常对频，遥控器油门通道是否反向','检查飞控油门行程校准','确认不在"返航""悬停"等限制油门的飞行模式','螺旋桨规格过小：桨径/螺距太小无法提供足够升力'],
+        tips: ['在 Betaflight CLI 输入 status 查看 arming disable flags','用推重比计算器确认总推力/起飞重量 ≥ 1.5'] },
+      { id: 'yaw-spin', icon: '🌀', name: '起飞偏航 / 自旋', brief: '起飞后无人机原地打转无法锁定航向', urgency: { label: '⚠️ 中等风险', cls: 'urgency-orange' },
+        checks: ['检查所有电机是否正常运转','检查偏航 PID 值是否过低或过高','检查罗盘是否受干扰','检查电机转向：相邻电机必须反向旋转','检查四个桨是否同型号、同尺寸'],
+        tips: ['自旋通常意味着偏航方向力矩不平衡','用手感受起飞瞬间四个电机推力是否一致'] },
+      { id: 'land-immediately', icon: '⬇️', name: '起飞后立刻降落', brief: '离地后飞控强制降落，无法保持高度', urgency: { label: '⚠️ 中等风险', cls: 'urgency-orange' },
+        checks: ['GPS 搜星不足：部分飞控 GPS 模式要求 ≥ 6 颗星','检查超声波/视觉高度传感器读数是否正常','飞控检测到电压骤降会触发低电压保护','罗盘数据异常 → 飞控认为姿态错误','电调怠速过高 → 飞控误判已落地'],
+        tips: ['先切到增稳/手动模式试飞，如果正常说明是 GPS 或罗盘的问题','起飞前确认 GPS 星数 ≥ 10 颗，HDOP < 1.5'] }
     ]
   },
   {
-    id: 'inflight',
-    icon: '✈️',
-    name: '飞行中问题',
-    desc: '正常起飞后在空中出现的异常',
+    id: 'inflight', icon: '✈️', name: '飞行中问题', desc: '正常起飞后在空中出现的异常',
     symptoms: [
-      {
-        id: 'drift', icon: '🎯', name: '悬停漂移 / 定位飘',
-        brief: 'GPS 模式下悬停无法锁定位置，持续偏移',
-        urgency: { label: '⚠️ 中等风险', cls: 'urgency-orange' },
-        checks: [
-          '重新做加速度计校准：在完全水平的平台上校准',
-          '重新做罗盘校准：远离金属、高压线、磁场干扰源',
-          '检查 GPS 信号质量：至少锁定 10 颗以上卫星且 HDOP < 1.5',
-          '检查遥控器摇杆中位：接收机校准页各通道中位值应在 1500±3',
-          'GPS 模块远离飞控板、图传、大电流线缆（至少 5cm）',
-          '检查风速：3 级以上阵风会影响小型无人机的定点精度'
-        ],
-        tips: [
-          '每次换场地飞前做一次罗盘校准是好习惯',
-          '如果在同一地点突然漂移，可能是该区域有新的干扰源'
-        ]
-      },
-      {
-        id: 'deadstick', icon: '💀', name: '空中停车 / 熄火',
-        brief: '飞行中电机突然停转，无人机坠落',
-        urgency: { label: '🔴 高风险 — 紧急情况', cls: 'urgency-red' },
-        checks: [
-          '电池电压骤降：检查电池是否鼓包、内阻过高，大油门时电压跌至保护阈值',
-          '电调过温保护：检查电调散热是否足够，是否持续大油门飞行',
-          '电机轴承卡死：手转电机检查是否有卡顿或异响',
-          '焊接虚焊：检查 XT60 插头、电调电源线、电机三相线焊点',
-          '飞控失控保护(FS)触发：检查遥控器信号是否丢失',
-          '螺旋桨空中断裂：检查桨叶是否有微小裂纹'
-        ],
-        tips: [
-          '空中停车不要慌张，高度够高时尝试切自稳模式推油',
-          '定期检查电池内阻，> 10mΩ/cell 的电池建议退役'
-        ]
-      },
-      {
-        id: 'alt-drop', icon: '📉', name: '突然掉高',
-        brief: '飞行中高度突然下降数米',
-        urgency: { label: '⚠️ 中等风险', cls: 'urgency-orange' },
-        checks: [
-          '检查气压计是否被遮挡（海绵脱落、进光、进风）',
-          '检查是否遇到下降气流或风切变（建筑物背风面）',
-          '检查油门曲线：是否误触了飞行模式切换',
-          '检查电池是否进入低电压保护(LVC)，导致动力受限',
-          '检查 GPS 高度数据是否异常跳变'
-        ],
-        tips: [
-          '气压计受温度影响大，从空调房到室外需 3~5 分钟稳定',
-          '飞过建筑物背风面会产生下沉气流，注意绕开'
-        ]
-      },
-      {
-        id: 'lost-signal', icon: '📡', name: '遥控器失控',
-        brief: '遥控器提示信号丢失或无人机不响应指令',
-        urgency: { label: '🔴 高风险 — 紧急情况', cls: 'urgency-red' },
-        checks: [
-          '检查遥控器天线方向：天线侧面(辐射面)对准飞机，不要用尖端对着飞机',
-          '确保发射功率设置为最大（ELRS/CRSF 等协议）',
-          '接收机天线应伸出机身外，两根呈 90° 夹角安装',
-          '检查是否超出有效距离（ELRS 2.4G 约 10km）',
-          '确认失控后行为（返航/悬停/降落）设置正确',
-          '检查频率干扰：2.4G 频段受 WiFi/蓝牙干扰，必要时换频段'
-        ],
-        tips: [
-          '失控后先检查是否在射程内，尝试举高遥控器改善视距',
-          'ELRS 协议下确保发射机和接收机固件版本匹配',
-          '失控保护建议设为返航(RTH)，高度设在障碍物之上'
-        ]
-      },
-      {
-        id: 'vibration', icon: '〰️', name: '飞行中异常震动',
-        brief: '空中感觉机身异常震动或画面抖动',
-        urgency: { label: '⚠️ 注意', cls: 'urgency-green' },
-        checks: [
-          '桨叶动平衡：空中桨叶受力变形，地面检查不出的动平衡问题',
-          '电机座松动：检查电机底座螺丝是否因振动松动',
-          '电机退磁：电机摔过或过热后磁钢退磁，产生异常振动',
-          '滤波器设置：检查飞控 Gyro LPF 和 Dynamic Notch 设置',
-          'PID 震荡：P 过大产生高频震荡，D 过大产生高频噪声放大'
-        ],
-        tips: [
-          '用黑匣子日志分析振动频谱，看峰值频率对应桨叶转速还是电机转速',
-          'Betaflight 中开启 Gyro Debug 可以查看原始陀螺仪数据'
-        ]
-      },
-      {
-        id: 'short-flight', icon: '⏱️', name: '续航时间骤减',
-        brief: '飞行时间明显短于正常水平',
-        urgency: { label: '⚠️ 注意', cls: 'urgency-green' },
-        checks: [
-          '电池老化：检查循环次数，> 100 次循环性能明显下降',
-          '电池内阻升高：内阻大导致能量浪费在发热上',
-          '环境温度低：低温下电池活性降低，续航减少 30~50%',
-          '电机效率下降：轴承磨损或磁钢退磁导致效率降低',
-          '机身过重：是否加装了额外设备或更换了更重的配件',
-          '螺旋桨不匹配：桨型/桨径不合适导致效率低下'
-        ],
-        tips: [
-          '冬季飞行前将电池预热到 20°C 以上再起飞',
-          '电池存放电压保持在 3.8V/cell，长期满电存放会加速老化'
-        ]
-      }
+      { id: 'drift', icon: '🎯', name: '悬停漂移 / 定位飘', brief: 'GPS 模式下悬停无法锁定位置', urgency: { label: '⚠️ 中等风险', cls: 'urgency-orange' },
+        checks: ['重新做加速度计校准','重新做罗盘校准：远离金属、高压线','检查 GPS 信号质量：至少 10 颗卫星且 HDOP < 1.5','检查遥控器摇杆中位','GPS 模块远离飞控板、图传、大电流线缆','检查风速：3 级以上阵风会影响定点精度'],
+        tips: ['每次换场地飞前做一次罗盘校准是好习惯'] },
+      { id: 'deadstick', icon: '💀', name: '空中停车 / 熄火', brief: '飞行中电机突然停转', urgency: { label: '🔴 高风险 — 紧急情况', cls: 'urgency-red' },
+        checks: ['电池电压骤降：检查电池是否鼓包、内阻过高','电调过温保护：检查电调散热','电机轴承卡死：手转电机检查','焊接虚焊：检查 XT60 插头、电调电源线','飞控失控保护触发：检查遥控器信号','螺旋桨空中断裂'],
+        tips: ['空中停车不要慌张，高度够高时尝试切自稳模式推油','定期检查电池内阻，> 10mΩ/cell 的电池建议退役'] },
+      { id: 'alt-drop', icon: '📉', name: '突然掉高', brief: '飞行中高度突然下降数米', urgency: { label: '⚠️ 中等风险', cls: 'urgency-orange' },
+        checks: ['检查气压计是否被遮挡','检查是否遇到下降气流或风切变','检查油门曲线：是否误触了飞行模式切换','检查电池是否进入低电压保护','检查 GPS 高度数据是否异常跳变'],
+        tips: ['气压计受温度影响大，从空调房到室外需 3~5 分钟稳定'] },
+      { id: 'lost-signal', icon: '📡', name: '遥控器失控', brief: '遥控器提示信号丢失', urgency: { label: '🔴 高风险 — 紧急情况', cls: 'urgency-red' },
+        checks: ['检查遥控器天线方向','确保发射功率设置为最大','接收机天线应伸出机身外，两根呈 90° 夹角','检查是否超出有效距离','确认失控后行为设置正确','检查频率干扰'],
+        tips: ['失控后先检查是否在射程内，尝试举高遥控器','失控保护建议设为返航(RTH)，高度设在障碍物之上'] },
+      { id: 'vibration', icon: '〰️', name: '飞行中异常震动', brief: '空中感觉机身异常震动', urgency: { label: '⚠️ 注意', cls: 'urgency-green' },
+        checks: ['桨叶动平衡','电机座松动','电机退磁','滤波器设置','PID 震荡'],
+        tips: ['用黑匣子日志分析振动频谱','Betaflight 中开启 Gyro Debug 可以查看原始陀螺仪数据'] },
+      { id: 'short-flight', icon: '⏱️', name: '续航时间骤减', brief: '飞行时间明显短于正常水平', urgency: { label: '⚠️ 注意', cls: 'urgency-green' },
+        checks: ['电池老化：检查循环次数','电池内阻升高','环境温度低','电机效率下降','机身过重','螺旋桨不匹配'],
+        tips: ['冬季飞行前将电池预热到 20°C 以上再起飞','电池存放电压保持在 3.8V/cell'] }
     ]
   },
   {
-    id: 'vtx',
-    icon: '📺',
-    name: '图传问题',
-    desc: '视频回传异常、画面质量差或无信号',
+    id: 'vtx', icon: '📺', name: '图传问题', desc: '视频回传异常、画面质量差或无信号',
     symptoms: [
-      {
-        id: 'snow', icon: '❄️', name: '图传雪花 / 花屏',
-        brief: '画面出现大量雪花点、条纹或卡顿',
-        urgency: { label: '⚠️ 中等风险', cls: 'urgency-orange' },
-        checks: [
-          '检查天线是否拧紧 — 90% 的图传问题是天线松动',
-          '确认 SMA/RP-SMA 接头类型匹配（看中心针）',
-          '切换图传频道：在非拥挤频道(如 R1/R8)测试，避开 WiFi',
-          '确认图传功率未锁定在 25mW 低功率(Pit mode)',
-          '发射和接收天线极化方向必须一致（都是垂直或都是水平）',
-          '图传建议直接从电池取电，飞控 BEC 纹波会干扰图传'
-        ],
-        tips: [
-          '数字图传(DJI O3/Walksnail)卡顿时检查带宽设置，降低码率可改善',
-          '在图传电源线上并联 470μF/25V 低 ESR 电容可滤除纹波'
-        ]
-      },
-      {
-        id: 'black', icon: '⬛', name: '图传黑屏 / 无信号',
-        brief: '接收端完全无画面',
-        urgency: { label: '🔴 高风险 — 影响飞行安全', cls: 'urgency-red' },
-        checks: [
-          '检查图传是否上电：用手摸图传模块是否发热',
-          '确认摄像头镜头盖已取下（这真的经常发生）',
-          '检查摄像头排线是否插紧、排线有无断裂',
-          '检查图传频率设置：发射和接收频率是否一致',
-          '检查摄像头制式：NTSC/PAL 是否匹配接收设备',
-          '确认摄像头供电电压与飞控输出电压一致（3.3V/5V/VBAT）'
-        ],
-        tips: [
-          '无画面时先确认图传是否通电发热，不发热 = 供电问题',
-          '摄像头排线是最常见故障点，重新插拔往往能解决'
-        ]
-      },
-      {
-        id: 'short-range', icon: '📏', name: '图传距离短',
-        brief: '飞行几十米就画面丢失',
-        urgency: { label: '⚠️ 中等风险', cls: 'urgency-orange' },
-        checks: [
-          '确认图传功率设置为最大（通常 200~800mW）',
-          '天线是否被电池、GoPro、碳纤维板遮挡',
-          '检查天线是否损坏：即使外观完好，内部芯线可能断裂',
-          '接收端天线：平板天线指向性强，蘑菇天线全向但距离短',
-          '天气影响：高湿度、雨雾会大幅衰减 5.8GHz 信号',
-          '图传模块老化：功放芯片 2~3 年后功率可能下降 30~50%'
-        ],
-        tips: [
-          '图传距离短优先检查发射功率和天线安装位置',
-          '如果之前正常突然变短，检查天线接口是否损坏'
-        ]
-      },
-      {
-        id: 'osd', icon: '🔤', name: 'OSD 消失 / 乱码',
-        brief: '屏幕上的飞行数据不显示或显示乱码',
-        urgency: { label: '⚠️ 注意', cls: 'urgency-green' },
-        checks: [
-          '确认飞控 OSD 功能已在 Betaflight OSD 页中启用',
-          '在 Betaflight OSD 页点击 "Font Manager" 重新上传字体',
-          '确认摄像头制式(PAL/NTSC)与飞控 OSD 设置一致',
-          '检查 Video 信号线接地是否良好 — 接地不良会导致 OSD 闪烁',
-          '部分飞控需要先断开电池，仅用 USB 供电来上传字体'
-        ],
-        tips: [
-          '字体上传失败会导致 OSD 显示为方块或乱码',
-          '在 Video 线上串一个 100Ω 电阻有时能解决 OSD 同步问题'
-        ]
-      }
+      { id: 'snow', icon: '❄️', name: '图传雪花 / 花屏', brief: '画面出现大量雪花点、条纹', urgency: { label: '⚠️ 中等风险', cls: 'urgency-orange' },
+        checks: ['检查天线是否拧紧','确认 SMA/RP-SMA 接头类型匹配','切换图传频道','确认图传功率未锁定在低功率','发射和接收天线极化方向一致','图传建议直接从电池取电'],
+        tips: ['数字图传卡顿时检查带宽设置','在图传电源线上并联 470μF 电容可滤除纹波'] },
+      { id: 'black', icon: '⬛', name: '图传黑屏 / 无信号', brief: '接收端完全无画面', urgency: { label: '🔴 高风险', cls: 'urgency-red' },
+        checks: ['检查图传是否上电：用手摸图传模块是否发热','确认摄像头镜头盖已取下','检查摄像头排线是否插紧','检查图传频率设置','检查摄像头制式','确认摄像头供电电压'],
+        tips: ['无画面时先确认图传是否通电发热','摄像头排线是最常见故障点'] },
+      { id: 'short-range', icon: '📏', name: '图传距离短', brief: '飞行几十米就画面丢失', urgency: { label: '⚠️ 中等风险', cls: 'urgency-orange' },
+        checks: ['确认图传功率设置为最大','天线是否被遮挡','检查天线是否损坏','接收端天线类型','天气影响','图传模块老化'],
+        tips: ['图传距离短优先检查发射功率和天线安装位置'] },
+      { id: 'osd', icon: '🔤', name: 'OSD 消失 / 乱码', brief: '屏幕上的飞行数据不显示', urgency: { label: '⚠️ 注意', cls: 'urgency-green' },
+        checks: ['确认飞控 OSD 功能已启用','重新上传字体','确认摄像头制式与飞控 OSD 设置一致','检查 Video 信号线接地','部分飞控需要先断开电池上传字体'],
+        tips: ['字体上传失败会导致 OSD 显示为方块或乱码'] }
     ]
   },
   {
-    id: 'gps',
-    icon: '🛰️',
-    name: 'GPS 问题',
-    desc: '卫星定位异常、搜星困难或导航不准',
+    id: 'gps', icon: '🛰️', name: 'GPS 问题', desc: '卫星定位异常、搜星困难或导航不准',
     symptoms: [
-      {
-        id: 'no-sat', icon: '🚫', name: '搜不到卫星',
-        brief: '长时间搜星 0 颗或很少',
-        urgency: { label: '⚠️ 中等风险', cls: 'urgency-orange' },
-        checks: [
-          '首次冷启动需 1~3 分钟，耐心等待 GPS 下载星历',
-          '移到开阔地带，远离高楼、桥梁、树木遮挡',
-          'GPS 模块安装在飞机最顶部，上方无碳纤维/金属遮挡',
-          'GPS 远离飞控、图传、接收机（至少 5cm）避免电磁干扰',
-          '检查 GPS TX→飞控 RX、GPS RX→飞控 TX 是否交叉连接正确',
-          '检查 GPS 模块陶瓷天线是否碎裂（常见炸机后遗症）'
-        ],
-        tips: [
-          '碳纤维会严重屏蔽 GPS 信号，模块必须安装在机架最高点',
-          'M8N/M9N 等 GPS 模块在室内搜不到星是正常的'
-        ]
-      },
-      {
-        id: 'few-sats', icon: '🔢', name: '搜星数量少',
-        brief: '搜到星但数量少（< 10 颗）',
-        urgency: { label: '⚠️ 注意', cls: 'urgency-green' },
-        checks: [
-          '检查 HDOP 值：应 < 1.5，HDOP > 2 说明定位精度差',
-          '检查信噪比(SNR)：正常卫星 SNR 应 > 35dB',
-          'GPS 天线周边是否有碳纤维遮挡',
-          '检查附近是否有干扰源：高压线、5G 基站、雷达',
-          '升级 GPS 模块固件可改善搜星性能'
-        ],
-        tips: [
-          'GPS 上方留出半球形空间，不能有碳纤维、金属遮挡',
-          '使用带大尺寸陶瓷天线的 GPS 模块（如 BN-880Q、Matek M8Q）'
-        ]
-      },
-      {
-        id: 'gps-drift', icon: '🎯', name: 'GPS 定位漂移',
-        brief: '定位点来回跳动不准确',
-        urgency: { label: '⚠️ 中等风险', cls: 'urgency-orange' },
-        checks: [
-          '罗盘干扰：GPS/罗盘一体模块远离大电流电源线',
-          'GPS 模块安装必须水平，倾斜会影响定位精度',
-          '机架上的铁磁材料（螺丝、电机）会干扰罗盘',
-          '卫星分布不佳（低角度卫星多）时定位精度下降',
-          '廉价 GPS 模块的定位精度本身就不如高端模块'
-        ],
-        tips: [
-          '在飞控日志中对比 GPS 速度和地速，速度波动大说明定位不稳定',
-          '升级到 M10 系列 GPS 模块可获得更好的定位精度'
-        ]
-      },
-      {
-        id: 'compass-error', icon: '🧭', name: '罗盘错误 / 异常',
-        brief: '罗盘报错或校准失败',
-        urgency: { label: '🔴 高风险 — 必须解决', cls: 'urgency-red' },
-        checks: [
-          '远离所有磁场源（音箱、钢筋、高压线、金属桌面）重新校准',
-          '用手机指南针 APP 检测周边磁场是否异常',
-          '罗盘是否靠近大电流线缆：大电流产生磁场干扰',
-          '检查罗盘模块是否损坏：摔机后罗盘精度可能偏移',
-          '确认 GPS+罗盘一体模块的安装方向：箭头指向机头'
-        ],
-        tips: [
-          '罗盘校准需要在无磁场干扰的环境下进行',
-          '如果罗盘反复校准失败但数值正常，检查飞控罗盘方向设置'
-        ]
-      },
-      {
-        id: 'rth-error', icon: '🏠', name: '返航点不更新',
-        brief: '起飞后返航点未记录或位置错误',
-        urgency: { label: '⚠️ 中等风险', cls: 'urgency-orange' },
-        checks: [
-          '确认 GPS 已锁定(≥ 6 颗星)再起飞：GPS 未锁定不会记录返航点',
-          '检查飞控是否设置为"解锁时记录返航点"',
-          '检查 GPS 模块是否在起飞后重新定位',
-          '检查飞控固件版本：部分版本有返航点记录 bug',
-          '起飞后确认 Home 点已更新再飞远'
-        ],
-        tips: [
-          '养成起飞前查看 GPS 星数和 Home 点记录的好习惯',
-          'ArduPilot/INAV 中可以在起飞后手动标记 Home 点'
-        ]
-      }
+      { id: 'no-sat', icon: '🚫', name: '搜不到卫星', brief: '长时间搜星 0 颗', urgency: { label: '⚠️ 中等风险', cls: 'urgency-orange' },
+        checks: ['首次冷启动需 1~3 分钟','移到开阔地带','GPS 模块安装在飞机最顶部','GPS 远离飞控、图传至少 5cm','检查 GPS 接线','检查 GPS 模块陶瓷天线是否碎裂'],
+        tips: ['碳纤维会严重屏蔽 GPS 信号','M8N/M9N 等模块在室内搜不到星是正常的'] },
+      { id: 'few-sats', icon: '🔢', name: '搜星数量少', brief: '搜到星但数量少（< 10 颗）', urgency: { label: '⚠️ 注意', cls: 'urgency-green' },
+        checks: ['检查 HDOP 值','检查信噪比','GPS 天线周边是否有碳纤维遮挡','检查附近是否有干扰源','升级 GPS 模块固件'],
+        tips: ['GPS 上方留出半球形空间','使用带大尺寸陶瓷天线的 GPS 模块'] },
+      { id: 'gps-drift', icon: '🎯', name: 'GPS 定位漂移', brief: '定位点来回跳动', urgency: { label: '⚠️ 中等风险', cls: 'urgency-orange' },
+        checks: ['罗盘干扰','GPS 模块安装必须水平','机架上的铁磁材料会干扰罗盘','卫星分布不佳','廉价 GPS 模块精度不足'],
+        tips: ['升级到 M10 系列 GPS 模块可获得更好的定位精度'] },
+      { id: 'compass-error', icon: '🧭', name: '罗盘错误 / 异常', brief: '罗盘报错或校准失败', urgency: { label: '🔴 高风险', cls: 'urgency-red' },
+        checks: ['远离所有磁场源重新校准','用手机指南针检测周边磁场','罗盘是否靠近大电流线缆','检查罗盘模块是否损坏','确认安装方向'],
+        tips: ['罗盘校准需要在无磁场干扰的环境下进行'] },
+      { id: 'rth-error', icon: '🏠', name: '返航点不更新', brief: '起飞后返航点未记录', urgency: { label: '⚠️ 中等风险', cls: 'urgency-orange' },
+        checks: ['确认 GPS 已锁定再起飞','检查飞控返航点设置','检查 GPS 模块是否在起飞后重新定位','检查飞控固件版本','起飞后确认 Home 点已更新'],
+        tips: ['养成起飞前查看 GPS 星数和 Home 点记录的好习惯'] }
     ]
   },
   {
-    id: 'power',
-    icon: '🔋',
-    name: '上电问题',
-    desc: '通电后无法正常启动或出现异常',
+    id: 'power', icon: '🔋', name: '上电问题', desc: '通电后无法正常启动或出现异常',
     symptoms: [
-      {
-        id: 'no-power', icon: '⚫', name: '无法上电 / 不开机',
-        brief: '插电池后完全无反应',
-        urgency: { label: '🔴 高风险', cls: 'urgency-red' },
-        checks: [
-          '用万用表测电池总电压：电池是否过放(单片 < 3.3V)',
-          '检查 XT60/XT30 插头是否熔化变形、接触不良',
-          '检查电池平衡头(Balance Lead)是否断裂',
-          '检查电调 BEC 是否输出 5V/9V 给飞控：测 BEC 输出端电压',
-          '检查飞控指示灯：完全无灯 → 供电问题；有灯但不启动 → 固件问题',
-          '检查是否有短路：用万用表测电池输入端电阻'
-        ],
-        tips: [
-          '完全无反应先从电池电压开始查 — 70% 的"不上电"是电池过放',
-          '如果电池电压过低(单片 < 3.0V)，用 NiMH 模式慢充尝试修复'
-        ]
-      },
-      {
-        id: 'beep', icon: '🔊', name: '电调滴滴响',
-        brief: '上电后电调持续滴滴声',
-        urgency: { label: '⚠️ 中等风险', cls: 'urgency-orange' },
-        checks: [
-          '电调滴滴响通常表示电机无信号：检查电调信号线是否连接飞控',
-          '检查电调协议设置：飞控输出的协议是否匹配电调',
-          '部分电调需要做油门行程校准',
-          '检查飞控是否正常启动：飞控初始化完成前电调无信号',
-          '检查电调信号线是否插对飞控输出口'
-        ],
-        tips: [
-          'BLHeli 电调滴滴两声 = 上电正常但无信号，滴一声 = 检测到信号',
-          '新装机时先做电调油门行程校准再装桨'
-        ]
-      },
-      {
-        id: 'motor-spin', icon: '🔄', name: '上电后电机自转',
-        brief: '插电后电机自动低速旋转',
-        urgency: { label: '⚠️ 注意', cls: 'urgency-green' },
-        checks: [
-          '电调设置了怠速功能，电机低速自转是正常的',
-          '遥控器油门微调不在最低位置，或油门行程校准偏移',
-          '飞控上电时给电调发送了非零油门信号',
-          'DShot 协议下电调可能默认有怠速，可在 BLHeliSuite 中关闭',
-          '电调信号线和地线接反会导致异常'
-        ],
-        tips: [
-          '如果电机低速自转但遥控器油门最低时能停止，说明是电调怠速功能',
-          '在 BLHeliSuite 中可以调整电调怠速百分比'
-        ]
-      },
-      {
-        id: 'smoke', icon: '💨', name: '冒烟 / 烧焦味',
-        brief: '上电后冒烟或有烧焦味',
-        urgency: { label: '🔴 高风险 — 立即断电！', cls: 'urgency-red' },
-        checks: [
-          '立即断开电池！检查电源极性是否接反',
-          '检查电调/飞控的电容是否击穿：电解电容极性接反会爆炸',
-          '检查是否有焊锡渣导致短路：用放大镜检查所有焊点',
-          '检查是否有金属工具/螺丝遗落在机架内导致短路',
-          '检查电源线绝缘层是否破损导致短路',
-          '检查各模块额定电压：是否接了超过耐压的电源'
-        ],
-        tips: [
-          '闻到烧焦味先断电池再排查，绝对不要二次通电',
-          '新装机建议用稳压电源限流上电测试，防止短路烧毁'
-        ]
-      }
+      { id: 'no-power', icon: '⚫', name: '无法上电 / 不开机', brief: '插电池后完全无反应', urgency: { label: '🔴 高风险', cls: 'urgency-red' },
+        checks: ['用万用表测电池总电压','检查 XT60/XT30 插头','检查电池平衡头','检查电调 BEC 输出','检查飞控指示灯','检查是否有短路'],
+        tips: ['完全无反应先从电池电压开始查','如果电池电压过低，用 NiMH 模式慢充尝试修复'] },
+      { id: 'beep', icon: '🔊', name: '电调滴滴响', brief: '上电后电调持续滴滴声', urgency: { label: '⚠️ 中等风险', cls: 'urgency-orange' },
+        checks: ['电调滴滴响通常表示电机无信号','检查电调协议设置','部分电调需要做油门行程校准','检查飞控是否正常启动','检查电调信号线'],
+        tips: ['BLHeli 电调滴滴两声 = 上电正常但无信号','新装机时先做电调油门行程校准再装桨'] },
+      { id: 'motor-spin', icon: '🔄', name: '上电后电机自转', brief: '插电后电机自动低速旋转', urgency: { label: '⚠️ 注意', cls: 'urgency-green' },
+        checks: ['电调设置了怠速功能','遥控器油门微调不在最低位置','飞控上电时给电调发送了非零油门信号','DShot 协议下电调可能默认有怠速','电调信号线和地线接反'],
+        tips: ['如果电机低速自转但遥控器油门最低时能停止，说明是电调怠速功能'] },
+      { id: 'smoke', icon: '💨', name: '冒烟 / 烧焦味', brief: '上电后冒烟或有烧焦味', urgency: { label: '🔴 高风险 — 立即断电！', cls: 'urgency-red' },
+        checks: ['立即断开电池！检查电源极性是否接反','检查电调/飞控的电容是否击穿','检查是否有焊锡渣导致短路','检查是否有金属工具遗留在机架内','检查电源线绝缘层是否破损','检查各模块额定电压'],
+        tips: ['闻到烧焦味先断电池再排查，绝对不要二次通电','新装机建议用稳压电源限流上电测试'] }
     ]
   }
 ];
 
-// ═══════════════════════════════════════════
-// 交互逻辑
-// ═══════════════════════════════════════════
 const STEP_DOTS = ['stepDot1', 'stepDot2', 'stepDot3'];
 
 function renderCategories() {
-  const grid = document.getElementById('categoryGrid');
-  grid.innerHTML = DATA.map(cat => `
+  document.getElementById('categoryGrid').innerHTML = DATA.map(cat => `
     <div class="cat-card" onclick="selectCategory('${cat.id}')">
       <div class="cat-icon">${cat.icon}</div>
       <h3>${cat.name}</h3>
@@ -753,12 +365,9 @@ function renderCategories() {
 function selectCategory(catId) {
   const cat = DATA.find(c => c.id === catId);
   if (!cat) return;
-
   document.getElementById('step2Icon').textContent = cat.icon;
   document.getElementById('step2Title').textContent = cat.name;
-
-  const list = document.getElementById('symptomList');
-  list.innerHTML = cat.symptoms.map(s => `
+  document.getElementById('symptomList').innerHTML = cat.symptoms.map(s => `
     <div class="symptom-btn" onclick="selectSymptom('${cat.id}','${s.id}')">
       <span class="sym-icon">${s.icon}</span>
       <div class="sym-info">
@@ -768,7 +377,6 @@ function selectCategory(catId) {
       <span class="sym-arrow">→</span>
     </div>
   `).join('');
-
   goToStep(2);
 }
 
@@ -777,13 +385,10 @@ function selectSymptom(catId, symId) {
   if (!cat) return;
   const sym = cat.symptoms.find(s => s.id === symId);
   if (!sym) return;
-
   document.getElementById('step3Icon').textContent = sym.icon;
   document.getElementById('step3Title').textContent = sym.name + ' · 排查方案';
   document.getElementById('step3Hint').textContent = `故障类别：${cat.icon} ${cat.name}`;
-
-  const container = document.getElementById('solutionContent');
-  container.innerHTML = `
+  document.getElementById('solutionContent').innerHTML = `
     <div class="result-card">
       <div class="result-header">
         <span class="rh-icon">${sym.icon}</span>
@@ -795,12 +400,7 @@ function selectSymptom(catId, symId) {
       </div>
       <div class="result-body">
         <ul class="checklist">
-          ${sym.checks.map((c, i) => `
-            <li>
-              <span class="ck-num">${i + 1}</span>
-              <span>${c}</span>
-            </li>
-          `).join('')}
+          ${sym.checks.map((c, i) => `<li><span class="ck-num">${i + 1}</span><span>${c}</span></li>`).join('')}
         </ul>
         ${sym.tips && sym.tips.length > 0 ? `
           <div class="tip-box">
@@ -811,33 +411,27 @@ function selectSymptom(catId, symId) {
       </div>
     </div>
   `;
-
   goToStep(3);
 }
 
 function goToStep(step) {
   document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
   document.getElementById('step' + step).classList.add('active');
-
   STEP_DOTS.forEach((id, i) => {
     const dot = document.getElementById(id);
     dot.classList.remove('active', 'done');
-    const idx = i + 1;
-    if (idx === step) dot.classList.add('active');
-    else if (idx < step) dot.classList.add('done');
+    if (i + 1 === step) dot.classList.add('active');
+    else if (i + 1 < step) dot.classList.add('done');
   });
-
   document.getElementById('step' + step).scrollIntoView({ behavior:'smooth', block:'start' });
 }
 
-function restart() {
-  goToStep(1);
-}
+function restart() { goToStep(1); }
 
-// Scroll reveal
+// Reveal
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.12 });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 // Init

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>深度学习：理解无人机背后的原理 — DroneLab</title>
+<meta name="description" content="深入理解无人机飞行原理：升力/推力/扭矩平衡（含KaTeX公式）、飞控核心算法（PID/四元数/混控/互补滤波）、硬件构成全解析。">
+<meta name="keywords" content="无人机原理,飞控算法,PID控制,四元数,混控矩阵,互补滤波,无人机硬件,飞行原理,KaTeX">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<style>
+:root {
+  --bg: #000000; --surface: #111111; --card: #161616; --border: #222222;
+  --border-hover: #333333; --text: #f5f5f7; --text2: #86868b; --text3: #6e6e73;
+  --accent: #0071e3; --accent-light: #2997ff; --accent-glow: rgba(0,113,227,0.15);
+  --green: #30d158; --orange: #ff9f0a; --red: #ff453a; --purple: #bf5af2;
+  --radius: 20px; --radius-sm: 12px; --transition: 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; -webkit-font-smoothing:antialiased; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden;
+}
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:rgba(0,0,0,0.82); backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+nav .nav-inner {
+  max-width:1200px; margin:0 auto; display:flex; align-items:center;
+  justify-content:space-between; height:52px; padding:0 2rem;
+}
+nav .logo {
+  font-size:1.2rem; font-weight:700; color:var(--text);
+  text-decoration:none; display:flex; align-items:center; gap:10px; letter-spacing:-0.02em;
+}
+nav .logo svg { width:28px; height:28px; }
+nav .logo span { background:linear-gradient(135deg, var(--accent-light), #5e5ce6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+nav .links { display:flex; gap:2rem; list-style:none; align-items:center; }
+nav .links a { color:var(--text2); text-decoration:none; font-size:0.82rem; font-weight:450; transition:color 0.2s; letter-spacing:-0.01em; }
+nav .links a:hover { color:var(--text); }
+
+section { padding:6rem 2rem 4rem; }
+.section-inner { max-width:1100px; margin:0 auto; }
+.section-label { display:inline-block; font-size:0.75rem; font-weight:600; color:var(--accent-light); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.8rem; }
+.section-title { font-size:2.4rem; font-weight:700; letter-spacing:-0.03em; margin-bottom:0.8rem; line-height:1.15; }
+.section-desc { color:var(--text2); font-size:1.05rem; margin-bottom:3rem; max-width:600px; line-height:1.55; }
+h2 { font-size:1.4rem; font-weight:700; margin-bottom:1.2rem; }
+
+/* Principle Cards */
+.principle-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:1.2rem; margin-bottom:3rem; }
+.principle-card {
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:1.8rem; transition:all var(--transition); position:relative; overflow:hidden;
+}
+.principle-card::before { content:''; position:absolute; inset:0; opacity:0; transition:opacity var(--transition); background:radial-gradient(circle at 50% 0%, var(--accent-glow), transparent 70%); }
+.principle-card:hover { transform:translateY(-6px); border-color:var(--border-hover); box-shadow:0 20px 50px rgba(0,0,0,0.5); }
+.principle-card:hover::before { opacity:1; }
+.principle-card .p-icon { font-size:2.4rem; margin-bottom:0.8rem; position:relative; z-index:1; }
+.principle-card h3 { font-size:1.15rem; font-weight:700; margin-bottom:0.8rem; position:relative; z-index:1; }
+.principle-card .formula { background:rgba(0,113,227,0.06); border-radius:10px; padding:1rem; margin-bottom:1rem; overflow-x:auto; position:relative; z-index:1; }
+.principle-card .formula .katex { font-size:1.1rem; }
+.principle-card p { color:var(--text2); font-size:0.88rem; line-height:1.6; position:relative; z-index:1; }
+
+/* Accordion */
+.accordion { margin-bottom:3rem; }
+.accordion-item { border:1px solid var(--border); border-radius:var(--radius); margin-bottom:0.8rem; overflow:hidden; background:var(--card); }
+.accordion-header {
+  padding:1.2rem 1.5rem; cursor:pointer; display:flex; align-items:center; justify-content:space-between;
+  font-size:1rem; font-weight:600; transition:background 0.2s; user-select:none;
+}
+.accordion-header:hover { background:rgba(255,255,255,0.02); }
+.accordion-header .acc-icon { font-size:1.2rem; transition:transform 0.3s; color:var(--text3); }
+.accordion-item.open .accordion-header .acc-icon { transform:rotate(45deg); }
+.accordion-body { max-height:0; overflow:hidden; transition:max-height 0.4s ease; }
+.accordion-item.open .accordion-body { max-height:2000px; }
+.accordion-body-inner { padding:0 1.5rem 1.5rem; color:var(--text2); font-size:0.9rem; line-height:1.7; }
+.accordion-body-inner .formula-block { background:rgba(0,113,227,0.06); border-radius:10px; padding:1rem; margin:0.8rem 0; overflow-x:auto; }
+
+/* Hardware Grid */
+.hw-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:1rem; margin-bottom:3rem; }
+.hw-card {
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:1.5rem; text-align:center; transition:all var(--transition);
+}
+.hw-card:hover { transform:translateY(-4px); border-color:var(--border-hover); }
+.hw-card .hw-icon { font-size:2rem; margin-bottom:0.6rem; }
+.hw-card h3 { font-size:0.95rem; font-weight:600; margin-bottom:0.4rem; }
+.hw-card p { color:var(--text2); font-size:0.8rem; line-height:1.4; }
+
+footer { text-align:center; padding:3rem 2rem; border-top:1px solid var(--border); color:var(--text3); font-size:0.8rem; }
+footer a { color:var(--text2); text-decoration:none; }
+footer a:hover { color:var(--text); }
+
+.reveal { opacity:0; transform:translateY(30px); transition:all 0.7s cubic-bezier(0.25, 0.1, 0.25, 1); }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.delay-1 { transition-delay:0.1s; } .delay-2 { transition-delay:0.2s; } .delay-3 { transition-delay:0.3s; }
+
+@media (max-width:768px) {
+  nav .links { display:none; }
+  section { padding:5rem 1.2rem 3rem; }
+  .section-title { font-size:1.8rem; }
+  .principle-grid { grid-template-columns:1fr; }
+  .hw-grid { grid-template-columns:repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/drone-lab/" class="logo">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path d="M16 2L6 12h6v6h8v-6h6L16 2z" fill="url(#logo-grad)"/>
+        <rect x="13" y="18" width="6" height="4" rx="1" fill="url(#logo-grad)"/>
+        <rect x="11" y="22" width="10" height="2" rx="1" fill="url(#logo-grad)"/>
+        <circle cx="8" cy="25" r="2" fill="url(#logo-grad)"/>
+        <circle cx="24" cy="25" r="2" fill="url(#logo-grad)"/>
+        <defs><linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#2997ff"/><stop offset="1" stop-color="#5e5ce6"/></linearGradient></defs>
+      </svg>
+      <span>DroneLab</span>
+    </a>
+    <ul class="links">
+      <li><a href="/drone-lab/">首页</a></li>
+      <li><a href="pilot.html">飞手实战</a></li>
+      <li><a href="learn.html">深度学习</a></li>
+      <li><a href="calculator.html">工具箱</a></li>
+      <li><a href="about.html">关于</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section>
+  <div class="section-inner">
+    <div class="section-label reveal">🧠 深度学习</div>
+    <h1 class="section-title reveal">理解无人机背后的原理</h1>
+    <p class="section-desc reveal">从飞行基本原理到飞控核心算法，再到硬件构成。知其然，更知其所以然。</p>
+
+    <!-- 飞行基本原理 -->
+    <h2 class="reveal">✈️ 飞行基本原理</h2>
+    <div class="principle-grid reveal delay-1">
+      <div class="principle-card">
+        <div class="p-icon">🪽</div>
+        <h3>升力原理</h3>
+        <div class="formula" id="formula-lift"></div>
+        <p>螺旋桨旋转产生升力。升力与空气密度 ρ、桨盘面积 A、转速 n 的平方成正比。C<sub>T</sub> 为拉力系数，取决于桨叶设计。转速翻倍，升力翻四倍。</p>
+      </div>
+      <div class="principle-card">
+        <div class="p-icon">⚡</div>
+        <h3>推力与功率</h3>
+        <div class="formula" id="formula-thrust"></div>
+        <p>悬停时推力 = 重力。功率与转速的三次方成正比。这意味着：重量增加 30%，功率需求增加约 50%。效率 η 通常为 4-10 g/W。</p>
+      </div>
+      <div class="principle-card">
+        <div class="p-icon">🔄</div>
+        <h3>扭矩平衡</h3>
+        <div class="formula" id="formula-torque"></div>
+        <p>四旋翼通过相邻电机反向旋转抵消反扭矩。对角电机同向（CW），另一对角反向（CCW）。偏航控制通过改变 CW/CCW 电机的转速差实现。</p>
+      </div>
+    </div>
+
+    <!-- 飞控核心公式 -->
+    <h2 class="reveal">🧮 飞控核心算法</h2>
+    <div class="accordion reveal delay-1">
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="this.parentElement.classList.toggle('open')">
+          <span>📐 PID 控制器</span>
+          <span class="acc-icon">+</span>
+        </div>
+        <div class="accordion-body"><div class="accordion-body-inner">
+          <p>PID 是飞控最核心的控制算法，三个字母代表三种控制作用：</p>
+          <div class="formula-block" id="formula-pid"></div>
+          <p><strong>P（比例）：</strong>当前误差越大，修正力越大。过大会震荡。<br>
+          <strong>I（积分）：</strong>累积过去的误差，消除稳态误差。过大会超调。<br>
+          <strong>D（微分）：</strong>预测误差变化趋势，抑制震荡。过大会放大噪声。</p>
+          <p style="margin-top:0.8rem;">飞控中每个轴（Roll/Pitch/Yaw）都有独立的 PID 参数。调参是飞手的基本功。</p>
+        </div></div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="this.parentElement.classList.toggle('open')">
+          <span>🔄 四元数姿态表示</span>
+          <span class="acc-icon">+</span>
+        </div>
+        <div class="accordion-body"><div class="accordion-body-inner">
+          <p>四元数 q = [q₀, q₁, q₂, q₃] 用于表示三维旋转，避免欧拉角的万向节死锁问题。</p>
+          <div class="formula-block" id="formula-quaternion"></div>
+          <p>四元数更新通过陀螺仪角速度积分实现。相比欧拉角，四元数计算效率高、无奇点，是现代飞控的标准姿态表示方法。</p>
+        </div></div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="this.parentElement.classList.toggle('open')">
+          <span>🎛️ 混控矩阵</span>
+          <span class="acc-icon">+</span>
+        </div>
+        <div class="accordion-body"><div class="accordion-body-inner">
+          <p>混控矩阵将飞控输出的 Roll/Pitch/Yaw/Throttle 四通道信号转换为四个电机的转速指令：</p>
+          <div class="formula-block" id="formula-mixer"></div>
+          <p>对于 X 型四旋翼布局，混控矩阵为：</p>
+          <div class="formula-block" id="formula-mixer-matrix"></div>
+          <p>每个电机的输出 = Throttle ± Roll ± Pitch ± Yaw，符号取决于电机位置和转向。</p>
+        </div></div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="this.parentElement.classList.toggle('open')">
+          <span>📊 互补滤波器</span>
+          <span class="acc-icon">+</span>
+        </div>
+        <div class="accordion-body"><div class="accordion-body-inner">
+          <p>互补滤波器融合陀螺仪（高频响应好、低频漂移）和加速度计（低频准确、高频噪声大）的数据：</p>
+          <div class="formula-block" id="formula-complementary"></div>
+          <p>高通滤波提取陀螺仪的动态分量，低通滤波提取加速度计的稳态分量，两者互补得到最优姿态估计。α 为滤波系数，通常取 0.95-0.98。</p>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- 硬件构成 -->
+    <h2 class="reveal">🔩 硬件构成</h2>
+    <div class="hw-grid reveal delay-1">
+      <div class="hw-card"><div class="hw-icon">🧠</div><h3>飞控 (FC)</h3><p>无人机的大脑。STM32/AT32 MCU，运行 Betaflight/INAV/ArduPilot 固件</p></div>
+      <div class="hw-card"><div class="hw-icon">⚡</div><h3>电调 (ESC)</h3><p>将飞控信号转为电机驱动电流。BLHeli_32/AM32 固件，支持 DShot 协议</p></div>
+      <div class="hw-card"><div class="hw-icon">🔩</div><h3>电机</h3><p>无刷外转子电机。KV值决定转速/电压比，尺寸如 2207/2306</p></div>
+      <div class="hw-card"><div class="hw-icon">🔄</div><h3>螺旋桨</h3><p>桨径×螺距，如 5×4×3（5寸/4寸螺距/3叶）。影响推力和效率</p></div>
+      <div class="hw-card"><div class="hw-icon">🔋</div><h3>电池</h3><p>LiPo 锂聚合物电池。4S/6S 表示串联数，mAh 表示容量，C 表示放电倍率</p></div>
+      <div class="hw-card"><div class="hw-icon">📡</div><h3>接收机</h3><p>接收遥控信号。ELRS/Crossfire/TBS 等协议，影响遥控距离和延迟</p></div>
+      <div class="hw-card"><div class="hw-icon">📺</div><h3>图传 (VTX)</h3><p>5.8GHz 模拟或数字（DJI/Walksnail/HDZero）视频传输</p></div>
+      <div class="hw-card"><div class="hw-icon">📷</div><h3>摄像头</h3><p>FPV 摄像头（低延迟）或高清摄像头。CCD/CMOS 传感器</p></div>
+      <div class="hw-card"><div class="hw-icon">🛰️</div><h3>GPS/罗盘</h3><p>卫星定位+航向参考。M8/M10 系列模块，支持 GPS/GLONASS/北斗</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>🛸 DroneLab 无人机一站式导航平台</p>
+  <p style="margin-top:0.3rem;">学无止境 · <a href="/drone-lab/">返回首页</a></p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script>
+// Render KaTeX formulas
+function render(id, formula) {
+  const el = document.getElementById(id);
+  if (el) katex.render(formula, el, { displayMode: true, throwOnError: false });
+}
+
+render('formula-lift', 'T = C_T \\cdot \\rho \\cdot A \\cdot (n \\cdot D)^2');
+render('formula-thrust', 'P = \\frac{T^{3/2}}{\\eta \\cdot \\sqrt{2\\rho A}}');
+render('formula-torque', '\\sum \\tau = 0 \\quad \\Rightarrow \\quad \\tau_{CW} = \\tau_{CCW}');
+render('formula-pid', 'u(t) = K_p e(t) + K_i \\int_0^t e(\\tau) d\\tau + K_d \\frac{de(t)}{dt}');
+render('formula-quaternion', '\\mathbf{q} = q_0 + q_1\\mathbf{i} + q_2\\mathbf{j} + q_3\\mathbf{k}, \\quad \\|\\mathbf{q}\\| = 1');
+render('formula-mixer', '\\begin{bmatrix} M_1 \\\\ M_2 \\\\ M_3 \\\\ M_4 \\end{bmatrix} = \\mathbf{M} \\cdot \\begin{bmatrix} T \\\\ R \\\\ P \\\\ Y \\end{bmatrix}');
+render('formula-mixer-matrix', '\\mathbf{M}_{\\text{X-quad}} = \\begin{bmatrix} 1 & -1 & 1 & -1 \\\\ 1 & 1 & -1 & -1 \\\\ 1 & 1 & 1 & 1 \\\\ 1 & -1 & -1 & 1 \\end{bmatrix}');
+render('formula-complementary', '\\theta_t = \\alpha(\\theta_{t-1} + \\omega \\cdot \\Delta t) + (1-\\alpha) \\cdot \\theta_{acc}');
+
+// Reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

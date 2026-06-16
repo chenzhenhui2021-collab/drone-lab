@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>从零进入无人机行业 — DroneLab</title>
+<meta name="description" content="从零进入无人机行业一站式指南：赚钱渠道对比、证书选择、新手购机推荐、入门成本估算，航拍/植保/测绘三条路线全解析。">
+<meta name="keywords" content="无人机入门,无人机行业,无人机赚钱,无人机考证,无人机购机,无人机成本">
+<style>
+:root {
+  --bg: #000000; --surface: #111111; --card: #161616; --border: #222222;
+  --border-hover: #333333; --text: #f5f5f7; --text2: #86868b; --text3: #6e6e73;
+  --accent: #0071e3; --accent-light: #2997ff; --accent-glow: rgba(0,113,227,0.15);
+  --green: #30d158; --orange: #ff9f0a; --red: #ff453a; --purple: #bf5af2;
+  --radius: 20px; --radius-sm: 12px; --transition: 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; -webkit-font-smoothing:antialiased; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden;
+}
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:rgba(0,0,0,0.82); backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+nav .nav-inner {
+  max-width:1200px; margin:0 auto; display:flex; align-items:center;
+  justify-content:space-between; height:52px; padding:0 2rem;
+}
+nav .logo {
+  font-size:1.2rem; font-weight:700; color:var(--text);
+  text-decoration:none; display:flex; align-items:center; gap:10px; letter-spacing:-0.02em;
+}
+nav .logo svg { width:28px; height:28px; }
+nav .logo span { background:linear-gradient(135deg, var(--accent-light), #5e5ce6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+nav .links { display:flex; gap:2rem; list-style:none; align-items:center; }
+nav .links a { color:var(--text2); text-decoration:none; font-size:0.82rem; font-weight:450; transition:color 0.2s; letter-spacing:-0.01em; }
+nav .links a:hover { color:var(--text); }
+
+section { padding:6rem 2rem 4rem; }
+.section-inner { max-width:1100px; margin:0 auto; }
+.section-label { display:inline-block; font-size:0.75rem; font-weight:600; color:var(--accent-light); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.8rem; }
+.section-title { font-size:2.4rem; font-weight:700; letter-spacing:-0.03em; margin-bottom:0.8rem; line-height:1.15; }
+.section-desc { color:var(--text2); font-size:1.05rem; margin-bottom:3rem; max-width:600px; line-height:1.55; }
+h2 { font-size:1.4rem; font-weight:700; margin-bottom:1.2rem; }
+
+/* Tables */
+.comp-table { width:100%; border-collapse:collapse; margin-bottom:3rem; border-radius:var(--radius); overflow:hidden; border:1px solid var(--border); }
+.comp-table th { background:var(--surface); color:var(--text); font-size:0.82rem; font-weight:600; padding:1rem 1rem; text-align:left; border-bottom:1px solid var(--border); }
+.comp-table td { padding:0.9rem 1rem; font-size:0.85rem; border-bottom:1px solid var(--border); color:var(--text2); }
+.comp-table tr:last-child td { border-bottom:none; }
+.comp-table tr:hover td { background:rgba(255,255,255,0.02); }
+
+/* Tabs */
+.tabs { display:flex; gap:0.5rem; margin-bottom:2rem; flex-wrap:wrap; }
+.tab-btn {
+  padding:10px 24px; border-radius:50px; border:1px solid var(--border);
+  background:transparent; color:var(--text2); cursor:pointer;
+  font-size:0.88rem; font-weight:500; font-family:inherit;
+  transition:all 0.25s;
+}
+.tab-btn:hover { border-color:var(--border-hover); color:var(--text); }
+.tab-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+.tab-content { display:none; animation:fadeIn 0.35s ease; }
+.tab-content.active { display:block; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+
+/* Drone Cards */
+.drone-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:1rem; margin-bottom:3rem; }
+.drone-card {
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:1.5rem; transition:all var(--transition); position:relative; overflow:hidden;
+}
+.drone-card::before { content:''; position:absolute; inset:0; opacity:0; transition:opacity var(--transition); background:radial-gradient(circle at 50% 0%, var(--accent-glow), transparent 70%); }
+.drone-card:hover { transform:translateY(-4px); border-color:var(--border-hover); box-shadow:0 16px 40px rgba(0,0,0,0.4); }
+.drone-card:hover::before { opacity:1; }
+.drone-card h3 { font-size:1.1rem; font-weight:700; margin-bottom:0.5rem; position:relative; z-index:1; }
+.drone-card .price { font-size:1.2rem; font-weight:700; color:var(--accent-light); margin-bottom:0.8rem; position:relative; z-index:1; }
+.drone-card p { color:var(--text2); font-size:0.85rem; line-height:1.5; position:relative; z-index:1; }
+
+/* Cost Cards */
+.cost-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:1.2rem; margin-bottom:3rem; }
+.cost-card {
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:1.8rem; transition:all var(--transition); position:relative; overflow:hidden;
+}
+.cost-card::before { content:''; position:absolute; inset:0; opacity:0; transition:opacity var(--transition); background:radial-gradient(circle at 50% 0%, var(--accent-glow), transparent 70%); }
+.cost-card:hover { transform:translateY(-6px); border-color:var(--border-hover); box-shadow:0 20px 50px rgba(0,0,0,0.5); }
+.cost-card:hover::before { opacity:1; }
+.cost-card .cost-icon { font-size:2.4rem; margin-bottom:0.8rem; position:relative; z-index:1; }
+.cost-card h3 { font-size:1.15rem; font-weight:700; margin-bottom:0.5rem; position:relative; z-index:1; }
+.cost-card .total { font-size:1.5rem; font-weight:700; color:var(--accent-light); margin-bottom:1rem; position:relative; z-index:1; }
+.cost-card .breakdown { list-style:none; position:relative; z-index:1; }
+.cost-card .breakdown li { padding:0.4rem 0; font-size:0.85rem; color:var(--text2); display:flex; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,0.04); }
+.cost-card .breakdown li:last-child { border-bottom:none; }
+.cost-card .breakdown li .item-val { color:var(--text); font-weight:500; }
+
+/* Steps */
+.steps { display:grid; grid-template-columns:repeat(3, 1fr); gap:1.2rem; margin-bottom:3rem; }
+.step-card {
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:1.8rem; text-align:center; transition:all var(--transition);
+}
+.step-card:hover { transform:translateY(-4px); border-color:var(--border-hover); }
+.step-card .step-num {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:40px; height:40px; border-radius:50%;
+  background:var(--accent); color:#fff; font-size:1.1rem; font-weight:700; margin-bottom:1rem;
+}
+.step-card h3 { font-size:1rem; font-weight:600; margin-bottom:0.5rem; }
+.step-card p { color:var(--text2); font-size:0.84rem; line-height:1.5; }
+
+/* CTA */
+.cta-box {
+  background:linear-gradient(135deg, rgba(0,113,227,0.1), rgba(94,92,230,0.1));
+  border:1px solid rgba(0,113,227,0.2); border-radius:var(--radius);
+  padding:2rem; text-align:center; margin-bottom:3rem;
+}
+.cta-box h3 { font-size:1.3rem; font-weight:700; margin-bottom:0.5rem; }
+.cta-box p { color:var(--text2); margin-bottom:1.2rem; }
+.cta-box a {
+  display:inline-block; padding:12px 32px; border-radius:50px;
+  background:var(--accent); color:#fff; text-decoration:none;
+  font-weight:600; font-size:0.9rem; transition:all 0.25s;
+}
+.cta-box a:hover { background:var(--accent-light); transform:translateY(-2px); }
+
+footer { text-align:center; padding:3rem 2rem; border-top:1px solid var(--border); color:var(--text3); font-size:0.8rem; }
+footer a { color:var(--text2); text-decoration:none; }
+footer a:hover { color:var(--text); }
+
+.reveal { opacity:0; transform:translateY(30px); transition:all 0.7s cubic-bezier(0.25, 0.1, 0.25, 1); }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.delay-1 { transition-delay:0.1s; } .delay-2 { transition-delay:0.2s; } .delay-3 { transition-delay:0.3s; }
+
+@media (max-width:768px) {
+  nav .links { display:none; }
+  section { padding:5rem 1.2rem 3rem; }
+  .section-title { font-size:1.8rem; }
+  .steps { grid-template-columns:1fr; }
+  .drone-grid, .cost-grid { grid-template-columns:1fr; }
+  .comp-table { font-size:0.72rem; }
+  .comp-table th, .comp-table td { padding:0.6rem 0.5rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/drone-lab/" class="logo">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path d="M16 2L6 12h6v6h8v-6h6L16 2z" fill="url(#logo-grad)"/>
+        <rect x="13" y="18" width="6" height="4" rx="1" fill="url(#logo-grad)"/>
+        <rect x="11" y="22" width="10" height="2" rx="1" fill="url(#logo-grad)"/>
+        <circle cx="8" cy="25" r="2" fill="url(#logo-grad)"/>
+        <circle cx="24" cy="25" r="2" fill="url(#logo-grad)"/>
+        <defs><linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#2997ff"/><stop offset="1" stop-color="#5e5ce6"/></linearGradient></defs>
+      </svg>
+      <span>DroneLab</span>
+    </a>
+    <ul class="links">
+      <li><a href="/drone-lab/">首页</a></li>
+      <li><a href="price.html">价格</a></li>
+      <li><a href="license.html">考证</a></li>
+      <li><a href="earn.html">赚钱</a></li>
+      <li><a href="about.html">关于</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section>
+  <div class="section-inner">
+    <div class="section-label reveal">🎯 入门指南</div>
+    <h1 class="section-title reveal">从零进入无人机行业</h1>
+    <p class="section-desc reveal">一站式入门指南：选方向、考证、买设备、算成本，看完就知道从哪开始。</p>
+
+    <!-- 3 Steps -->
+    <h2 class="reveal">🗺️ 入门三步走</h2>
+    <div class="steps reveal delay-1">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>选方向</h3>
+        <p>航拍、植保、测绘、巡检……根据你的背景和兴趣，选一条最适合的路线</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>考证+买设备</h3>
+        <p>商业飞行必须持证，不同方向设备投入差异大，选对不选贵</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>接单赚钱</h3>
+        <p>积累作品、拓展客户、持续学习，从副业到全职</p>
+      </div>
+    </div>
+
+    <!-- 赚钱渠道对比表 -->
+    <h2 class="reveal">💰 赚钱渠道对比</h2>
+    <div class="reveal delay-1" style="overflow-x:auto;">
+      <table class="comp-table">
+        <thead>
+          <tr><th>方向</th><th>月收入</th><th>设备投入</th><th>难度</th><th>回本周期</th><th>证书</th><th>推荐</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>📸 航拍摄影</td><td>¥5K-30K</td><td>¥1-3万</td><td>⭐⭐</td><td>3-6月</td><td>CAAC</td><td>⭐⭐⭐⭐</td></tr>
+          <tr><td>🌾 农业植保</td><td>¥15K-50K</td><td>¥4-6万</td><td>⭐⭐⭐</td><td>1-2季</td><td>CAAC</td><td>⭐⭐⭐⭐⭐</td></tr>
+          <tr><td>🗺️ 测绘建模</td><td>¥10K-40K</td><td>¥5-15万</td><td>⭐⭐⭐⭐</td><td>6-12月</td><td>CAAC超视距</td><td>⭐⭐⭐⭐</td></tr>
+          <tr><td>⚡ 电力巡检</td><td>¥8K-25K</td><td>¥3-8万</td><td>⭐⭐⭐</td><td>6-12月</td><td>CAAC</td><td>⭐⭐⭐</td></tr>
+          <tr><td>📦 物流吊运</td><td>¥6K-20K</td><td>¥3-10万</td><td>⭐⭐⭐</td><td>6-18月</td><td>CAAC超视距</td><td>⭐⭐⭐</td></tr>
+          <tr><td>✨ 表演编队</td><td>¥5K-20K</td><td>¥5-20万</td><td>⭐⭐⭐⭐</td><td>12-24月</td><td>CAAC+空域</td><td>⭐⭐</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 证书对比表 -->
+    <h2 class="reveal">📜 证书怎么选</h2>
+    <div class="reveal delay-1" style="overflow-x:auto;">
+      <table class="comp-table">
+        <thead>
+          <tr><th>证书</th><th>费用</th><th>时长</th><th>难度</th><th>含金量</th><th>适合谁</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>CAAC 执照</td><td>¥8K-15K</td><td>25-30天</td><td>⭐⭐⭐⭐⭐</td><td>🏆 最高</td><td>所有商业飞手</td></tr>
+          <tr><td>AOPA 合格证</td><td>¥6K-12K</td><td>15-20天</td><td>⭐⭐⭐⭐</td><td>⭐⭐⭐⭐</td><td>航拍从业者</td></tr>
+          <tr><td>UTC 合格证</td><td>¥2.8K-5K</td><td>3-7天</td><td>⭐⭐</td><td>⭐⭐⭐</td><td>大疆用户</td></tr>
+          <tr><td>ALPA 合格证</td><td>¥3K-6K</td><td>7-15天</td><td>⭐⭐⭐</td><td>⭐⭐</td><td>入门过渡</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 新手购机推荐 Tabs -->
+    <h2 class="reveal">🛒 新手购机推荐</h2>
+    <div class="tabs reveal delay-1" id="droneTabs">
+      <button class="tab-btn active" data-tab="tab-entry">入门 (¥2K-5K)</button>
+      <button class="tab-btn" data-tab="tab-mid">进阶 (¥5K-15K)</button>
+      <button class="tab-btn" data-tab="tab-pro">专业 (¥15K+)</button>
+    </div>
+
+    <div class="tab-content active" id="tab-entry">
+      <div class="drone-grid">
+        <div class="drone-card">
+          <h3>🥇 DJI Neo</h3>
+          <div class="price">¥2,099 起</div>
+          <p>135g超轻机身，手掌起降，AI跟拍，一键成片。最适合零基础入门，无需遥控器也能飞。</p>
+        </div>
+        <div class="drone-card">
+          <h3>💰 DJI Mini 4K</h3>
+          <div class="price">¥2,399 起</div>
+          <p>三轴云台+31分钟续航+4K视频，2000元价位无敌性价比。249g无需登记。</p>
+        </div>
+      </div>
+    </div>
+    <div class="tab-content" id="tab-mid">
+      <div class="drone-grid">
+        <div class="drone-card">
+          <h3>🥇 DJI Air 3S</h3>
+          <div class="price">¥7,988 起</div>
+          <p>双摄+全向避障+46分钟续航，万元内航拍最强选择。适合想接单赚钱的用户。</p>
+        </div>
+        <div class="drone-card">
+          <h3>📱 DJI Mini 5 Pro</h3>
+          <div class="price">¥5,788 起</div>
+          <p>249g+全向避障+1英寸底，旅行航拍神器。便携与性能的最佳平衡。</p>
+        </div>
+      </div>
+    </div>
+    <div class="tab-content" id="tab-pro">
+      <div class="drone-grid">
+        <div class="drone-card">
+          <h3>🥇 DJI Mavic 4 Pro</h3>
+          <div class="price">¥15,888 起</div>
+          <p>4/3 CMOS哈苏+6K ProRes，专业影视创作工具。适合专业航拍团队。</p>
+        </div>
+        <div class="drone-card">
+          <h3>🌾 DJI Agras T60</h3>
+          <div class="price">¥45,000 起</div>
+          <p>60kg载荷+RTK定位，植保效率最高的机型之一。适合规模化农业作业。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 入门成本估算 -->
+    <h2 class="reveal" id="cost">💸 入门成本估算</h2>
+    <div class="cost-grid reveal delay-1">
+      <div class="cost-card">
+        <div class="cost-icon">📸</div>
+        <h3>航拍路线</h3>
+        <div class="total">约 ¥15,000 – 25,000</div>
+        <ul class="breakdown">
+          <li>无人机 (Air 3S 畅飞)<span class="item-val">¥10,000</span></li>
+          <li>CAAC 考证<span class="item-val">¥8,000-12,000</span></li>
+          <li>备用电池/配件<span class="item-val">¥2,000</span></li>
+          <li>后期电脑/软件<span class="item-val">已有不计</span></li>
+        </ul>
+      </div>
+      <div class="cost-card">
+        <div class="cost-icon">🌾</div>
+        <h3>植保路线</h3>
+        <div class="total">约 ¥55,000 – 75,000</div>
+        <ul class="breakdown">
+          <li>植保无人机 (T60)<span class="item-val">¥45,000-60,000</span></li>
+          <li>CAAC 考证<span class="item-val">¥8,000-12,000</span></li>
+          <li>运输车辆<span class="item-val">已有不计</span></li>
+          <li>农药经营许可<span class="item-val">¥2,000</span></li>
+        </ul>
+      </div>
+      <div class="cost-card">
+        <div class="cost-icon">🗺️</div>
+        <h3>测绘路线</h3>
+        <div class="total">约 ¥25,000 – 50,000</div>
+        <ul class="breakdown">
+          <li>测绘无人机 (Mavic 4E)<span class="item-val">¥15,000-30,000</span></li>
+          <li>CAAC 超视距考证<span class="item-val">¥10,000-15,000</span></li>
+          <li>建模软件<span class="item-val">¥3,000/年</span></li>
+          <li>RTK基站（可选）<span class="item-val">¥5,000-15,000</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-box reveal">
+      <h3>🚀 准备好开始了吗？</h3>
+      <p>从考证到买设备，从接单到赚钱，每一步都有详细攻略</p>
+      <a href="license.html">查看考证攻略 →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>🛸 DroneLab 无人机一站式导航平台</p>
+  <p style="margin-top:0.3rem;">数据仅供参考 · <a href="/drone-lab/">返回首页</a></p>
+</footer>
+
+<script>
+// Tabs
+document.querySelectorAll('#droneTabs .tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#droneTabs .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#droneTabs ~ .tab-content').forEach(c => c.classList.remove('active'));
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+// Reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
