@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>续航计算器 — DroneLab</title>
+<style>
+:root {
+  --bg: #080c14;
+  --bg2: #0f1520;
+  --card: #151c2a;
+  --border: #1e2a3a;
+  --text: #e2e8f0;
+  --text2: #8899aa;
+  --accent: #00c8ff;
+  --accent2: #7c3aed;
+  --green: #10b981;
+  --orange: #f59e0b;
+  --red: #ef4444;
+  --pink: #ec4899;
+  --radius: 14px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.7;
+  min-height:100vh;
+}
+
+/* Nav */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:rgba(8,12,20,0.88); backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border); padding:0 1.5rem;
+}
+nav .inner { max-width:1100px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; height:58px; }
+nav .logo { font-size:1.25rem; font-weight:700; color:var(--accent); display:flex; align-items:center; gap:8px; text-decoration:none; }
+nav .logo span { font-size:1.4rem; }
+nav .back-link { color:var(--text2); text-decoration:none; font-size:0.88rem; transition:color .2s; display:flex; align-items:center; gap:6px; }
+nav .back-link:hover { color:var(--accent); }
+
+/* Section */
+section { padding:6rem 1.5rem 4rem; }
+.section-inner { max-width:720px; margin:0 auto; }
+.section-label {
+  display:inline-block; padding:4px 14px; border-radius:50px;
+  background:rgba(0,200,255,0.08); color:var(--accent);
+  font-size:0.78rem; font-weight:600; letter-spacing:0.08em;
+  margin-bottom:0.6rem; text-transform:uppercase;
+}
+.section-title { font-size:2rem; font-weight:700; margin-bottom:0.8rem; }
+.section-desc { color:var(--text2); font-size:1rem; margin-bottom:2rem; max-width:600px; }
+
+/* Calculator Card */
+.calc-card {
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:2rem;
+}
+.calc-row { display:flex; align-items:center; gap:1rem; margin-bottom:1rem; flex-wrap:wrap; }
+.calc-row label { min-width:100px; font-size:0.9rem; color:var(--text2); }
+.calc-row input, .calc-row select {
+  flex:1; min-width:140px; padding:10px 14px; border-radius:8px;
+  border:1px solid var(--border); background:var(--bg2); color:var(--text);
+  font-size:0.95rem; font-family:inherit;
+}
+.calc-row input:focus, .calc-row select:focus { outline:none; border-color:var(--accent); }
+.calc-row .unit { font-size:0.85rem; color:var(--text2); min-width:40px; }
+
+/* Result */
+.calc-result {
+  margin-top:1.5rem; padding:1.2rem; border-radius:10px;
+  background:rgba(0,200,255,0.06); border:1px solid rgba(0,200,255,0.15);
+}
+.calc-result .big-num { font-size:2rem; font-weight:700; color:var(--accent); }
+.calc-result .detail { color:var(--text2); font-size:0.88rem; margin-top:0.3rem; }
+
+/* --- Visual Range Bar --- */
+.range-bar-wrap { margin-top:1.5rem; padding:1.2rem; border-radius:10px; background:rgba(0,0,0,0.25); border:1px solid var(--border); }
+.range-bar-wrap h4 { font-size:0.85rem; color:var(--text2); margin-bottom:0.8rem; font-weight:400; }
+.range-bar-track {
+  position:relative; height:20px; border-radius:10px; overflow:hidden;
+  background: linear-gradient(to right, var(--red) 0%, var(--red) 10%, var(--orange) 10%, var(--orange) 25%, var(--accent) 25%, var(--accent) 50%, var(--green) 50%, var(--green) 100%);
+  opacity:0.6;
+}
+.range-bar-fill {
+  position:absolute; top:0; left:0; height:100%; width:100%;
+  background: linear-gradient(to right, transparent 0%, transparent 0%,
+              var(--red) 0%, var(--red) 10%,
+              var(--orange) 10%, var(--orange) 25%,
+              var(--accent) 25%, var(--accent) 50%,
+              var(--green) 50%, var(--green) 100%);
+  border-radius:10px;
+  transition:opacity .3s;
+}
+/* The marker triangle */
+.range-marker {
+  position:absolute; top:-6px; width:3px; height:32px;
+  background:var(--text); border-radius:2px;
+  transform:translateX(-50%); transition:left .4s cubic-bezier(0.34,1.56,0.64,1);
+  z-index:2;
+}
+.range-marker::before {
+  content:''; position:absolute; top:-6px; left:50%; transform:translateX(-50%);
+  border-left:6px solid transparent; border-right:6px solid transparent;
+  border-bottom:6px solid var(--text);
+}
+.range-labels {
+  display:flex; justify-content:space-between; margin-top:6px;
+  font-size:0.72rem; color:var(--text2);
+}
+.range-labels span { opacity:0.7; }
+.range-labels span:nth-child(1) { color:var(--red); }
+.range-labels span:nth-child(2) { color:var(--orange); }
+.range-labels span:nth-child(3) { color:var(--accent); }
+.range-labels span:nth-child(4) { color:var(--green); }
+.range-tick {
+  position:absolute; top:0; width:1px; height:100%; background:rgba(255,255,255,0.15);
+  transform:translateX(-50%);
+}
+.range-tick-label {
+  position:absolute; top:-18px; font-size:0.6rem; color:rgba(255,255,255,0.2);
+  transform:translateX(-50%); white-space:nowrap;
+}
+
+/* Preset Buttons */
+.presets { display:flex; gap:0.8rem; flex-wrap:wrap; margin-bottom:1.5rem; }
+.preset-btn {
+  padding:8px 18px; border-radius:8px; border:1px solid var(--border);
+  background:transparent; color:var(--text2); cursor:pointer;
+  font-size:0.85rem; font-family:inherit; transition:all .25s;
+}
+.preset-btn:hover { border-color:var(--accent); color:var(--accent); background:rgba(0,200,255,0.06); }
+.preset-btn:active { transform:scale(0.96); }
+.preset-btn .preset-icon { margin-right:4px; }
+.preset-btn.active { border-color:var(--accent); color:var(--accent); background:rgba(0,200,255,0.1); }
+
+/* Detail breakdown */
+.breakdown { display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:0.8rem; margin-top:1rem; }
+.breakdown-item { background:var(--bg2); border-radius:8px; padding:0.8rem; text-align:center; }
+.breakdown-item .bd-label { font-size:0.72rem; color:var(--text2); margin-bottom:0.2rem; }
+.breakdown-item .bd-value { font-size:1.1rem; font-weight:600; color:var(--text); }
+
+/* Footer */
+footer { text-align:center; padding:2rem 1.5rem; border-top:1px solid var(--border); color:var(--text2); font-size:0.82rem; }
+
+/* Responsive */
+@media (max-width:640px) {
+  section { padding:5rem 1rem 3rem; }
+  .section-title { font-size:1.5rem; }
+  .calc-card { padding:1.2rem; }
+  .calc-row label { min-width:80px; font-size:0.82rem; }
+  .breakdown { grid-template-columns:repeat(2,1fr); }
+}
+
+/* Reveal */
+.reveal { opacity:0; transform:translateY(20px); transition:all .5s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <div class="inner">
+    <a href="index.html" class="logo"><span>🛸</span> DroneLab</a>
+    <a href="index.html" class="back-link">← 返回首页</a>
+  </div>
+</nav>
+
+<!-- Calculator -->
+<section>
+  <div class="section-inner">
+    <div class="section-label reveal">⚡ 实用工具</div>
+    <h1 class="section-title reveal">续航时间计算器</h1>
+    <p class="section-desc reveal">根据电池、重量、效率估算多旋翼悬停续航时间，帮助你在装机前预判飞行表现</p>
+
+    <!-- Presets -->
+    <div class="presets reveal">
+      <button class="preset-btn" data-preset="5inch-freestyle"><span class="preset-icon">⚡</span>5寸花飞</button>
+      <button class="preset-btn" data-preset="7inch-longrange"><span class="preset-icon">🛩️</span>7寸远航</button>
+      <button class="preset-btn" data-preset="3inch-microlr"><span class="preset-icon">🔹</span>3寸微远航</button>
+      <button class="preset-btn" data-preset="cinewhoop"><span class="preset-icon">🎬</span>圈圈机 Cinewhoop</button>
+      <button class="preset-btn" data-preset="custom" style="border-style:dashed;"><span class="preset-icon">✏️</span>自定义</button>
+    </div>
+
+    <div class="calc-card reveal">
+      <div class="calc-row">
+        <label>电池容量</label>
+        <input type="number" id="battCapacity" value="5000" min="100">
+        <span class="unit">mAh</span>
+      </div>
+      <div class="calc-row">
+        <label>电池节数</label>
+        <select id="battCells">
+          <option value="2">2S (7.4V)</option>
+          <option value="3">3S (11.1V)</option>
+          <option value="4" selected>4S (14.8V)</option>
+          <option value="6">6S (22.2V)</option>
+          <option value="8">8S (29.6V)</option>
+        </select>
+      </div>
+      <div class="calc-row">
+        <label>起飞重量</label>
+        <input type="number" id="auw" value="800" min="50">
+        <span class="unit">g</span>
+      </div>
+      <div class="calc-row">
+        <label>电机效率</label>
+        <input type="number" id="efficiency" value="7" min="1" max="20" step="0.1">
+        <span class="unit">g/W</span>
+      </div>
+      <div class="calc-row">
+        <label>预留电量</label>
+        <input type="number" id="reserve" value="20" min="0" max="50">
+        <span class="unit">%</span>
+      </div>
+
+      <!-- Result -->
+      <div class="calc-result" id="enduranceResult">
+        <div class="big-num">-- 分钟</div>
+        <div class="detail">输入参数后自动计算</div>
+      </div>
+
+      <!-- Breakdown -->
+      <div class="breakdown">
+        <div class="breakdown-item"><div class="bd-label">电池能量</div><div class="bd-value" id="bdEnergy">--</div></div>
+        <div class="breakdown-item"><div class="bd-label">可用能量</div><div class="bd-value" id="bdUsable">--</div></div>
+        <div class="breakdown-item"><div class="bd-label">悬停功率</div><div class="bd-value" id="bdPower">--</div></div>
+        <div class="breakdown-item"><div class="bd-label">放电倍率</div><div class="bd-value" id="bdCDischarge">--</div></div>
+      </div>
+
+      <!-- Visual Range Bar -->
+      <div class="range-bar-wrap">
+        <h4>📊 续航评级</h4>
+        <div class="range-bar-track" id="rangeTrack">
+          <div class="range-marker" id="rangeMarker" style="left:0%;"></div>
+          <!-- Tick marks -->
+          <div class="range-tick" style="left:10%;"></div>
+          <div class="range-tick" style="left:25%;"></div>
+          <div class="range-tick" style="left:50%;"></div>
+        </div>
+        <div class="range-labels">
+          <span>差 0′</span>
+          <span>较差 5′</span>
+          <span>一般 10′</span>
+          <span>良好 20′</span>
+          <span>优秀 30′+</span>
+        </div>
+        <div id="rangeVerdict" style="text-align:center;margin-top:10px;font-size:0.9rem;font-weight:600;letter-spacing:0.04em;"></div>
+      </div>
+    </div>
+
+    <!-- Formula Reference -->
+    <div style="margin-top:2rem;padding:1.2rem;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);border-left:3px solid var(--accent);" class="reveal">
+      <p style="font-size:0.85rem;color:var(--text2);">
+        <strong style="color:var(--text);">计算公式：</strong>
+        续航(min) = (容量(Ah) × 电压(V) × (1 − 预留%) / 悬停功率(W)) × 60
+        <br>
+        <strong style="color:var(--text);">悬停功率：</strong>起飞重量(g) / 电机效率(g/W)
+        <br>
+        <span style="font-size:0.78rem;">※ 实际续航受飞行风格、风阻、温度等影响，计算结果为悬停理论值，建议预留 20% 以上余量。</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>🛸 DroneLab 无人机一站式导航平台 · <a href="index.html" style="color:var(--accent);text-decoration:none;">返回首页</a></p>
+  <p style="margin-top:0.3rem;">数据仅供参考 · 实际续航因环境和飞行风格而异</p>
+</footer>
+
+<script>
+// === Presets ===
+const PRESETS = {
+  '5inch-freestyle':  { cap: 1300, cells: 6, auw: 650,  eff: 5.0, reserve: 20, label: '⚡ 5寸花飞' },
+  '7inch-longrange':  { cap: 4000, cells: 6, auw: 900,  eff: 9.0, reserve: 30, label: '🛩️ 7寸远航' },
+  '3inch-microlr':    { cap: 850,  cells: 4, auw: 250,  eff: 7.0, reserve: 20, label: '🔹 3寸微远航' },
+  'cinewhoop':        { cap: 1550, cells: 4, auw: 400,  eff: 4.5, reserve: 20, label: '🎬 圈圈机' },
+};
+
+document.querySelectorAll('.preset-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const key = btn.dataset.preset;
+    if (key === 'custom') return;
+
+    const p = PRESETS[key];
+    if (!p) return;
+
+    document.getElementById('battCapacity').value = p.cap;
+    document.getElementById('battCells').value = p.cells;
+    document.getElementById('auw').value = p.auw;
+    document.getElementById('efficiency').value = p.eff;
+    document.getElementById('reserve').value = p.reserve;
+    calcEndurance();
+  });
+});
+
+// === Calculator ===
+function calcEndurance() {
+  const cap   = parseFloat(document.getElementById('battCapacity').value) || 0;
+  const cells = parseInt(document.getElementById('battCells').value);
+  const auw   = parseFloat(document.getElementById('auw').value) || 1;
+  const eff   = parseFloat(document.getElementById('efficiency').value) || 1;
+  const reserve = parseFloat(document.getElementById('reserve').value) || 0;
+
+  const voltage = cells * 3.7;
+  const wh = cap * voltage / 1000;
+  const usableWh = wh * (1 - reserve / 100);
+  const hoverPower = auw / eff;
+  const minutes = (usableWh / hoverPower) * 60;
+  const cRate = (hoverPower / voltage) / (cap / 1000);
+
+  const resultEl = document.getElementById('enduranceResult');
+  const marker   = document.getElementById('rangeMarker');
+
+  if (minutes > 0 && minutes < 200) {
+    // Main result
+    resultEl.innerHTML = `<div class="big-num" id="resultNum">${minutes.toFixed(1)} 分钟</div>
+      <div class="detail">电池 ${wh.toFixed(1)}Wh · 可用 ${usableWh.toFixed(1)}Wh · 悬停功率 ${hoverPower.toFixed(1)}W · 效率 ${eff} g/W</div>`;
+
+    // Breakdown
+    document.getElementById('bdEnergy').textContent  = wh.toFixed(1) + ' Wh';
+    document.getElementById('bdUsable').textContent  = usableWh.toFixed(1) + ' Wh';
+    document.getElementById('bdPower').textContent   = hoverPower.toFixed(1) + ' W';
+    document.getElementById('bdCDischarge').textContent = cRate.toFixed(1) + 'C';
+
+    // Visual bar: map 0~40 min to 0~100%
+    const pct = Math.min(Math.max((minutes / 40) * 100, 0), 100);
+    marker.style.left = pct + '%';
+
+    // Verdict & color
+    const verdictEl = document.getElementById('rangeVerdict');
+    const bigNum = document.getElementById('resultNum');
+    let verdict, color;
+
+    if (minutes >= 30) {
+      verdict = '🟢 优秀 — 非常适合远航/巡航任务';
+      color = 'var(--green)';
+    } else if (minutes >= 20) {
+      verdict = '🟢 良好 — 满足大多数飞行需求';
+      color = 'var(--green)';
+    } else if (minutes >= 10) {
+      verdict = '🟡 一般 — 适合花飞/竞速，建议多备电池';
+      color = 'var(--orange)';
+    } else if (minutes >= 5) {
+      verdict = '🟠 较差 — 仅适合高强度花飞或短途测试';
+      color = 'var(--orange)';
+    } else {
+      verdict = '🔴 差 — 建议增大电池或提高效率配置';
+      color = 'var(--red)';
+    }
+
+    verdictEl.textContent = verdict;
+    verdictEl.style.color = color;
+    bigNum.style.color = color;
+
+  } else {
+    resultEl.innerHTML = `<div class="big-num">-- 分钟</div><div class="detail">请检查输入参数</div>`;
+    marker.style.left = '0%';
+    document.getElementById('rangeVerdict').textContent = '';
+    document.getElementById('bdEnergy').textContent = '--';
+    document.getElementById('bdUsable').textContent = '--';
+    document.getElementById('bdPower').textContent = '--';
+    document.getElementById('bdCDischarge').textContent = '--';
+  }
+}
+
+['battCapacity','battCells','auw','efficiency','reserve'].forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener('input', calcEndurance);
+  el.addEventListener('change', calcEndurance);
+});
+
+// Init
+calcEndurance();
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

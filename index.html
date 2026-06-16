@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DroneLab — 无人机一站式导航平台</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<style>
+:root {
+  --bg: #080c14;
+  --bg2: #0f1520;
+  --card: #151c2a;
+  --border: #1e2a3a;
+  --text: #e2e8f0;
+  --text2: #8899aa;
+  --accent: #00c8ff;
+  --accent2: #7c3aed;
+  --green: #10b981;
+  --orange: #f59e0b;
+  --red: #ef4444;
+  --pink: #ec4899;
+  --radius: 14px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.7;
+}
+
+/* Nav */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:rgba(8,12,20,0.88); backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border); padding:0 1.5rem;
+}
+nav .inner { max-width:1200px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; height:58px; }
+nav .logo { font-size:1.25rem; font-weight:700; color:var(--accent); display:flex; align-items:center; gap:8px; text-decoration:none; }
+nav .logo span { font-size:1.4rem; }
+nav .links { display:flex; gap:1.5rem; list-style:none; }
+nav .links a { color:var(--text2); text-decoration:none; font-size:0.88rem; transition:color .2s; }
+nav .links a:hover { color:var(--accent); }
+
+/* Hero */
+.hero {
+  min-height:100vh; display:flex; align-items:center; justify-content:center;
+  position:relative; overflow:hidden; padding:6rem 1.5rem 4rem;
+  background: radial-gradient(ellipse at 50% 20%, rgba(0,200,255,0.06) 0%, transparent 60%),
+              radial-gradient(ellipse at 20% 80%, rgba(124,58,237,0.04) 0%, transparent 50%),
+              radial-gradient(ellipse at 80% 70%, rgba(16,185,129,0.03) 0%, transparent 50%);
+}
+.hero .grid-bg {
+  position:absolute; inset:0; opacity:0.025;
+  background-image: linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+.hero .content { text-align:center; position:relative; z-index:2; max-width:800px; }
+.hero .badge {
+  display:inline-block; padding:5px 16px; border-radius:50px;
+  border:1px solid rgba(0,200,255,0.25); color:var(--accent);
+  font-size:0.82rem; margin-bottom:1.5rem; letter-spacing:0.06em;
+}
+.hero h1 { font-size:clamp(2.2rem, 5vw, 3.8rem); font-weight:800; line-height:1.2; margin-bottom:1rem; }
+.hero h1 .grad { background:linear-gradient(135deg, var(--accent), #a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.hero .sub { font-size:1.1rem; color:var(--text2); max-width:560px; margin:0 auto 2.5rem; }
+
+/* Three paths */
+.paths { display:grid; grid-template-columns:repeat(3, 1fr); gap:1.2rem; max-width:960px; margin:0 auto; }
+.path-card {
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:2rem 1.5rem; text-align:center; cursor:pointer; transition:all .3s;
+  text-decoration:none; color:var(--text); display:block;
+}
+.path-card:hover { transform:translateY(-6px); box-shadow:0 24px 60px rgba(0,0,0,0.4); }
+.path-card.path-a:hover { border-color:var(--accent); }
+.path-card.path-b:hover { border-color:var(--green); }
+.path-card.path-c:hover { border-color:var(--accent2); }
+.path-card .path-icon { font-size:2.8rem; margin-bottom:0.8rem; }
+.path-card h3 { font-size:1.15rem; margin-bottom:0.4rem; }
+.path-card .path-tag {
+  display:inline-block; padding:3px 12px; border-radius:50px;
+  font-size:0.75rem; font-weight:600; margin-bottom:0.8rem;
+}
+.path-a .path-tag { background:rgba(0,200,255,0.12); color:var(--accent); }
+.path-b .path-tag { background:rgba(16,185,129,0.12); color:var(--green); }
+.path-c .path-tag { background:rgba(124,58,237,0.12); color:#a78bfa; }
+.path-card .path-desc { color:var(--text2); font-size:0.85rem; line-height:1.5; }
+
+/* Sections */
+section { padding:5rem 1.5rem; }
+.section-inner { max-width:1100px; margin:0 auto; }
+.section-label {
+  display:inline-block; padding:4px 14px; border-radius:50px;
+  background:rgba(0,200,255,0.08); color:var(--accent);
+  font-size:0.78rem; font-weight:600; letter-spacing:0.08em;
+  margin-bottom:0.6rem; text-transform:uppercase;
+}
+.section-title { font-size:2rem; font-weight:700; margin-bottom:0.8rem; }
+.section-desc { color:var(--text2); font-size:1rem; margin-bottom:2.5rem; max-width:600px; }
+
+/* Tools */
+.tools-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1.2rem; }
+.tool-card {
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:1.5rem; transition:all .3s; text-decoration:none; color:var(--text); display:block;
+}
+.tool-card:hover { border-color:var(--accent); transform:translateY(-3px); }
+.tool-card .tool-icon { font-size:1.8rem; margin-bottom:0.6rem; }
+.tool-card h4 { font-size:1rem; margin-bottom:0.3rem; }
+.tool-card p { color:var(--text2); font-size:0.84rem; }
+
+/* Content cards */
+.cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.2rem; }
+.card {
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:1.8rem; transition:all .3s;
+}
+.card:hover { border-color:rgba(0,200,255,0.25); transform:translateY(-3px); }
+.card .card-icon { font-size:2rem; margin-bottom:0.8rem; }
+.card h3 { font-size:1.1rem; margin-bottom:0.5rem; }
+.card p { color:var(--text2); font-size:0.9rem; }
+.card .card-link { display:inline-block; margin-top:0.8rem; color:var(--accent); font-size:0.85rem; font-weight:600; text-decoration:none; }
+.card .card-link:hover { text-decoration:underline; }
+
+/* Comparison table */
+.table-wrap { overflow-x:auto; margin:1.5rem 0; }
+table { width:100%; border-collapse:collapse; font-size:0.9rem; }
+th { text-align:left; padding:12px 16px; background:var(--card); color:var(--accent); font-weight:600; border-bottom:2px solid var(--border); }
+td { padding:12px 16px; border-bottom:1px solid var(--border); color:var(--text2); }
+tr:hover td { background:rgba(0,200,255,0.03); color:var(--text); }
+.check { color:var(--green); }
+.cross { color:var(--red); }
+
+/* Troubleshoot tree */
+.tree-step {
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:1.5rem; margin-bottom:1rem;
+}
+.tree-step .step-q { font-weight:600; margin-bottom:0.8rem; font-size:1.05rem; }
+.tree-step .step-options { display:flex; gap:0.8rem; flex-wrap:wrap; }
+.tree-step .step-btn {
+  padding:8px 20px; border-radius:8px; border:1px solid var(--border);
+  background:transparent; color:var(--text); cursor:pointer; font-size:0.9rem;
+  transition:all .2s; font-family:inherit;
+}
+.tree-step .step-btn:hover { border-color:var(--accent); color:var(--accent); }
+.tree-step .step-btn.active { background:var(--accent); color:#000; border-color:var(--accent); }
+.tree-result {
+  background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.2);
+  border-radius:var(--radius); padding:1.5rem; margin-top:1rem; display:none;
+}
+.tree-result.show { display:block; }
+.tree-result h4 { color:var(--green); margin-bottom:0.5rem; }
+.tree-result p { color:var(--text2); font-size:0.9rem; }
+.tree-result ul { margin:0.5rem 0 0 1.2rem; color:var(--text2); font-size:0.88rem; }
+.tree-result li { margin-bottom:0.3rem; }
+
+/* Calculator */
+.calc-card {
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:2rem; max-width:600px;
+}
+.calc-card h3 { margin-bottom:1.2rem; }
+.calc-row { display:flex; align-items:center; gap:1rem; margin-bottom:1rem; flex-wrap:wrap; }
+.calc-row label { min-width:100px; font-size:0.9rem; color:var(--text2); }
+.calc-row input, .calc-row select {
+  flex:1; min-width:140px; padding:10px 14px; border-radius:8px;
+  border:1px solid var(--border); background:var(--bg2); color:var(--text);
+  font-size:0.95rem; font-family:inherit;
+}
+.calc-row input:focus, .calc-row select:focus { outline:none; border-color:var(--accent); }
+.calc-row .unit { font-size:0.85rem; color:var(--text2); min-width:40px; }
+.calc-result {
+  margin-top:1.5rem; padding:1.2rem; border-radius:10px;
+  background:rgba(0,200,255,0.06); border:1px solid rgba(0,200,255,0.15);
+}
+.calc-result .big-num { font-size:2rem; font-weight:700; color:var(--accent); }
+.calc-result .detail { color:var(--text2); font-size:0.88rem; margin-top:0.3rem; }
+
+/* Accordion */
+.accordion { border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+.accordion-item { border-bottom:1px solid var(--border); }
+.accordion-item:last-child { border-bottom:none; }
+.accordion-header {
+  width:100%; padding:1rem 1.5rem; background:var(--card); border:none;
+  color:var(--text); font-size:1rem; font-weight:600; text-align:left;
+  cursor:pointer; display:flex; justify-content:space-between; align-items:center;
+  font-family:inherit; transition:background .2s;
+}
+.accordion-header:hover { background:rgba(0,200,255,0.04); }
+.accordion-header::after { content:'+'; font-size:1.2rem; color:var(--accent); transition:transform .3s; }
+.accordion-header.open::after { content:'−'; }
+.accordion-body { padding:0 1.5rem; max-height:0; overflow:hidden; transition:all .3s; }
+.accordion-body.open { padding:1rem 1.5rem; max-height:500px; }
+.accordion-body p { color:var(--text2); font-size:0.9rem; }
+
+/* Formula block */
+.formula-block {
+  background:rgba(0,0,0,0.3); border-left:3px solid var(--accent);
+  border-radius:0 10px 10px 0; padding:1.2rem 1.5rem; margin:1rem 0;
+  overflow-x:auto;
+}
+.formula-block .eq { font-family:'SF Mono','Fira Code',monospace; font-size:1rem; color:var(--accent); }
+.formula-block .note { color:var(--text2); font-size:0.85rem; margin-top:0.5rem; }
+
+/* Footer */
+footer { text-align:center; padding:3rem 1.5rem; border-top:1px solid var(--border); color:var(--text2); font-size:0.82rem; }
+
+/* Responsive */
+@media (max-width:768px) {
+  .paths { grid-template-columns:1fr; }
+  nav .links { display:none; }
+  section { padding:3rem 1rem; }
+  .section-title { font-size:1.5rem; }
+}
+
+/* Animations */
+.reveal { opacity:0; transform:translateY(24px); transition:all .5s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* Tabs */
+.tabs { display:flex; gap:0; margin-bottom:1.5rem; border-bottom:2px solid var(--border); }
+.tab-btn {
+  padding:10px 20px; border:none; background:transparent; color:var(--text2);
+  font-size:0.9rem; cursor:pointer; font-family:inherit; border-bottom:2px solid transparent;
+  margin-bottom:-2px; transition:all .2s;
+}
+.tab-btn.active { color:var(--accent); border-bottom-color:var(--accent); }
+.tab-panel { display:none; }
+.tab-panel.active { display:block; }
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <div class="inner">
+    <a href="#" class="logo"><span>🛸</span> DroneLab</a>
+    <ul class="links">
+      <li><a href="#paths">开始</a></li>
+      <li><a href="#tools">工具箱</a></li>
+      <li><a href="#troubleshoot">故障排查</a></li>
+      <li><a href="#license">考证</a></li>
+      <li><a href="#learn">深度学习</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="grid-bg"></div>
+  <div class="content">
+    <div class="badge">🚁 无人机行业一站式导航</div>
+    <h1>在<span class="grad">无人机</span>世界<br>找到你的位置</h1>
+    <p class="sub">无论你想入行赚钱、解决飞行问题、还是深入学习原理——这里都有你的入口</p>
+
+    <div class="paths" id="paths">
+      <a href="#entry" class="path-card path-a reveal">
+        <div class="path-icon">🎯</div>
+        <div class="path-tag">路径 A</div>
+        <h3>我想进入这个行业</h3>
+        <p class="path-desc">怎么赚钱？考什么证？买什么飞机？花多少钱？</p>
+      </a>
+      <a href="#pilot" class="path-card path-b reveal">
+        <div class="path-icon">🔧</div>
+        <div class="path-tag">路径 B</div>
+        <h3>我已经在飞了</h3>
+        <p class="path-desc">飞机坏了怎么修？故障排查、保养、进阶技巧</p>
+      </a>
+      <a href="#learn" class="path-card path-c reveal">
+        <div class="path-icon">🧠</div>
+        <div class="path-tag">路径 C</div>
+        <h3>我想深入理解</h3>
+        <p class="path-desc">飞行原理、飞控算法、整机设计、自己算参数</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 🅰️ 入行指南 -->
+<section id="entry">
+  <div class="section-inner">
+    <div class="section-label reveal">路径 A · 入行指南</div>
+    <h2 class="section-title reveal">从零进入无人机行业</h2>
+    <p class="section-desc reveal">了解行业全貌，找到适合你的赚钱方向，拿到该拿的证，买到对的飞机</p>
+
+    <!-- 赚钱渠道 -->
+    <h3 style="margin-bottom:1rem;">💰 赚钱渠道对比</h3>
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr><th>方向</th><th>单次收入</th><th>门槛</th><th>需要证书</th><th>适合人群</th></tr>
+        </thead>
+        <tbody>
+          <tr><td style="color:var(--text);font-weight:600;">航拍摄影</td><td>500~3000元/单</td><td>低</td><td>UTC/CAAC</td><td>摄影爱好者</td></tr>
+          <tr><td style="color:var(--text);font-weight:600;">农业植保</td><td>8~15元/亩</td><td>中</td><td>CAAC 超视距</td><td>农村/有地人群</td></tr>
+          <tr><td style="color:var(--text);font-weight:600;">测绘建模</td><td>2000~8000元/天</td><td>高</td><td>CAAC + 测绘资质</td><td>有技术背景</td></tr>
+          <tr><td style="color:var(--text);font-weight:600;">电力巡检</td><td>800~2000元/天</td><td>高</td><td>CAAC 超视距</td><td>能出差、体力好</td></tr>
+          <tr><td style="color:var(--text);font-weight:600;">物流吊运</td><td>按重量/距离</td><td>中</td><td>CAAC 超视距</td><td>山区/海岛</td></tr>
+          <tr><td style="color:var(--text);font-weight:600;">表演编队</td><td>5000~50000元/场</td><td>高</td><td>需团队</td><td>有编程基础</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 考证 -->
+    <h3 style="margin:2.5rem 0 1rem;" id="license">📜 证书对比</h3>
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr><th>证书</th><th>颁发机构</th><th>费用</th><th>培训时长</th><th>含金量</th><th>推荐度</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="color:var(--text);font-weight:600;">CAAC 驾驶员</td><td>民航局</td><td>8000~12000元</td><td>15~25天</td><td>⭐⭐⭐⭐⭐</td><td><span class="check">最推荐</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--text);font-weight:600;">CAAC 超视距(机长)</td><td>民航局</td><td>12000~18000元</td><td>25~30天</td><td>⭐⭐⭐⭐⭐</td><td><span class="check">推荐</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--text);font-weight:600;">AOPA 合格证</td><td>AOPA协会</td><td>6000~10000元</td><td>15~20天</td><td>⭐⭐⭐</td><td>过渡选择</td>
+          </tr>
+          <tr>
+            <td style="color:var(--text);font-weight:600;">UTC 航拍证</td><td>大疆慧飞</td><td>2800~4000元</td><td>4~7天</td><td>⭐⭐</td><td>航拍入门</td>
+          </tr>
+          <tr>
+            <td style="color:var(--text);font-weight:600;">ALPA 轻型</td><td>ALPA协会</td><td>3000~5000元</td><td>7~10天</td><td>⭐⭐</td><td>轻型机飞手</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--text2); font-size:0.82rem; margin-top:0.5rem;" class="reveal">
+      ⚠️ 2024年起 CAAC 证书为法定执照，AOPA 已不再单独颁发。价格因地区/机构有差异，以上为市场均价。
+    </p>
+
+    <!-- 购机推荐 -->
+    <h3 style="margin:2.5rem 0 1rem;">🛒 新手购机推荐</h3>
+    <div class="tabs reveal" id="budgetTabs">
+      <button class="tab-btn active" data-tab="budget-low">入门 2000~5000</button>
+      <button class="tab-btn" data-tab="budget-mid">进阶 5000~15000</button>
+      <button class="tab-btn" data-tab="budget-high">专业 15000+</button>
+    </div>
+    <div class="tab-panel active reveal" id="budget-low">
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">📷</div>
+          <h3>DJI Mini 4 Pro</h3>
+          <p>249g免登记 · 4K/60fps · 全向避障 · 34分钟续航</p>
+          <p style="color:var(--accent);font-weight:600;margin-top:0.5rem;">约 ¥4,788</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎬</div>
+          <h3>DJI Air 3</h3>
+          <p>双摄 1/1.3" · 46分钟 · 全向避障 · O4图传20km</p>
+          <p style="color:var(--accent);font-weight:600;margin-top:0.5rem;">约 ¥6,988</p>
+        </div>
+      </div>
+    </div>
+    <div class="tab-panel reveal" id="budget-mid">
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">🏗️</div>
+          <h3>DJI Mavic 3E（测绘版）</h3>
+          <p>机械快门 · RTK模块 · 56倍混合变焦 · 45分钟</p>
+          <p style="color:var(--accent);font-weight:600;margin-top:0.5rem;">约 ¥19,999</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🌾</div>
+          <h3>DJI Agras T25（植保）</h3>
+          <p>20kg喷洒 · 25L药箱 · 地形跟随 · 12亩/分钟</p>
+          <p style="color:var(--accent);font-weight:600;margin-top:0.5rem;">约 ¥39,999</p>
+        </div>
+      </div>
+    </div>
+    <div class="tab-panel reveal" id="budget-high">
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">🎥</div>
+          <h3>DJI Inspire 3</h3>
+          <p>全画幅8K · 全向避障 · DL卡口 · 电影级</p>
+          <p style="color:var(--accent);font-weight:600;margin-top:0.5rem;">约 ¥79,999</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🏭</div>
+          <h3>DJI Matrice 350 RTK</h3>
+          <p>工业旗舰 · IP55防护 · 55分钟 · 多载荷</p>
+          <p style="color:var(--accent);font-weight:600;margin-top:0.5rem;">约 ¥63,000起</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 入门成本 -->
+    <h3 style="margin:2.5rem 0 1rem;">💸 入门总成本估算</h3>
+    <div class="cards reveal">
+      <div class="card">
+        <div class="card-icon">🎯</div>
+        <h3>航拍路线</h3>
+        <p>考证(UTC) ¥3,500 + 飞机(DJI Mini 4 Pro) ¥4,788 + 配件 ¥500</p>
+        <p style="color:var(--accent);font-weight:700;font-size:1.2rem;margin-top:0.5rem;">≈ ¥8,800</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌾</div>
+        <h3>植保路线</h3>
+        <p>考证(CAAC超视距) ¥15,000 + 飞机(T25) ¥40,000 + 运输车 ¥5,000</p>
+        <p style="color:var(--accent);font-weight:700;font-size:1.2rem;margin-top:0.5rem;">≈ ¥60,000</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🗺️</div>
+        <h3>测绘路线</h3>
+        <p>考证(CAAC) ¥10,000 + 飞机(M3E) ¥20,000 + 软件 ¥3,000/年</p>
+        <p style="color:var(--accent);font-weight:700;font-size:1.2rem;margin-top:0.5rem;">≈ ¥33,000</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 🅱️ 飞手实战 -->
+<section id="pilot" style="background:var(--bg2);">
+  <div class="section-inner">
+    <div class="section-label reveal">路径 B · 飞手实战</div>
+    <h2 class="section-title reveal">故障排查 & 维修保养</h2>
+    <p class="section-desc reveal">飞机出问题了？按下面的决策树一步步排查</p>
+
+    <!-- 交互式故障排查 -->
+    <h3 style="margin-bottom:1rem;" id="troubleshoot">🔍 故障排查决策树</h3>
+    <div class="tree-step reveal" id="treeStep1">
+      <div class="step-q">🤔 你遇到了什么问题？</div>
+      <div class="step-options">
+        <button class="step-btn" onclick="showTree('vibrate')">起飞抖动/不稳</button>
+        <button class="step-btn" onclick="showTree('drift')">悬停漂移/定点飘</button>
+        <button class="step-btn" onclick="showTree('video')">图传雪花/卡顿</button>
+        <button class="step-btn" onclick="showTree('gps')">GPS搜不到星</button>
+        <button class="step-btn" onclick="showTree('nopower')">无法上电/不开机</button>
+        <button class="step-btn" onclick="showTree('flip')">起飞就翻/侧翻</button>
+      </div>
+    </div>
+    <div class="tree-result reveal" id="result-vibrate">
+      <h4>🔧 起飞抖动排查</h4>
+      <ul>
+        <li><strong>桨叶：</strong>检查桨是否变形、破损、装反。换一副新桨试试（最常见原因）</li>
+        <li><strong>桨平衡：</strong>用桨平衡器检查，不平衡会产生高频振动</li>
+        <li><strong>电机轴承：</strong>手转电机听是否有异响/卡顿，轴承磨损需更换</li>
+        <li><strong>飞控减震：</strong>检查飞控减震球是否老化脱落</li>
+        <li><strong>PID过高：</strong>降低P值5~10%，特别是Roll/Pitch的P</li>
+        <li><strong>机臂松动：</strong>检查所有螺丝是否拧紧</li>
+      </ul>
+    </div>
+    <div class="tree-result reveal" id="result-drift">
+      <h4>🔧 悬停漂移排查</h4>
+      <ul>
+        <li><strong>IMU校准：</strong>在水平地面重新做加速度计校准</li>
+        <li><strong>罗盘校准：</strong>远离金属/磁场，重新做罗盘校准</li>
+        <li><strong>GPS信号差：</strong>检查GPS模块安装位置，远离飞控/图传干扰</li>
+        <li><strong>遥控器中位：</strong>检查遥控器摇杆中位是否偏移，做摇杆校准</li>
+        <li><strong>风力：</strong>室外悬停受风影响，正常漂移范围±0.5m</li>
+      </ul>
+    </div>
+    <div class="tree-result reveal" id="result-video">
+      <h4>🔧 图传问题排查</h4>
+      <ul>
+        <li><strong>天线：</strong>检查天线是否拧紧、是否匹配（SMA/RP-SMA不能混用）</li>
+        <li><strong>频道干扰：</strong>切换图传频道，避开WiFi/其他飞手频道</li>
+        <li><strong>功率设置：</strong>确认图传功率未锁定在低功率（部分飞控需解锁）</li>
+        <li><strong>供电不足：</strong>图传直接接电池，不要经过飞控BEC</li>
+        <li><strong>天线方向：</strong>确保发射和接收天线极化方向一致</li>
+        <li><strong>过热保护：</strong>图传静止时功率自动降低，起飞后恢复</li>
+      </ul>
+    </div>
+    <div class="tree-result reveal" id="result-gps">
+      <h4>🔧 GPS搜不到星</h4>
+      <ul>
+        <li><strong>等待时间：</strong>首次冷启动需1~3分钟，耐心等待</li>
+        <li><strong>遮挡：</strong>移到开阔地带，远离高楼/树木</li>
+        <li><strong>干扰源：</strong>GPS模块远离飞控、图传、GoPro（这些都会干扰）</li>
+        <li><strong>模块损坏：</strong>陶瓷天线碎裂是常见炸机后遗症</li>
+        <li><strong>接线：</strong>检查GPS TX/RX线是否接反、松动</li>
+      </ul>
+    </div>
+    <div class="tree-result reveal" id="result-nopower">
+      <h4>🔧 无法上电排查</h4>
+      <ul>
+        <li><strong>电池电压：</strong>用万用表测电池总电压和单片电压，低于3.3V/cell可能过放</li>
+        <li><strong>XT60/XT30插头：</strong>检查插头是否熔化、接触不良</li>
+        <li><strong>电调供电：</strong>检查电调BEC是否输出5V给飞控</li>
+        <li><strong>飞控指示灯：</strong>无任何灯亮→供电问题；有灯但不启动→固件问题</li>
+        <li><strong>短路保护：</strong>检查是否有焊锡渣导致短路</li>
+      </ul>
+    </div>
+    <div class="tree-result reveal" id="result-flip">
+      <h4>🔧 起飞侧翻排查</h4>
+      <ul>
+        <li><strong>桨装反了！</strong>这是最常见原因——检查每个电机对应的桨方向（CW/CCW）</li>
+        <li><strong>电机转向错误：</strong>在Betaflight/INAV中检查每个电机转向</li>
+        <li><strong>飞控方向：</strong>飞控箭头必须指向机头方向，偏90°都不行</li>
+        <li><strong>电机序号错误：</strong>确认电机1/2/3/4对应飞控输出口正确</li>
+        <li><strong>电调协议不匹配：</strong>确认电调协议（DShot/OneShot/PWM）设置正确</li>
+      </ul>
+    </div>
+
+    <!-- 安全注意事项 -->
+    <h3 style="margin:2.5rem 0 1rem;">⚠️ 飞行安全注意事项</h3>
+    <div class="cards reveal">
+      <div class="card">
+        <div class="card-icon">📍</div>
+        <h3>禁飞区</h3>
+        <p>机场15km内禁飞、军事区禁飞、人群密集区禁飞。起飞前用UOM系统或DJI Fly查询。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌤️</div>
+        <h3>天气限制</h3>
+        <p>风速>5级不飞、雨雪雾不飞、能见度<500m不飞。低温环境电池先预热到20°C。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔋</div>
+        <h3>电池安全</h3>
+        <p>不过放（单片≥3.5V降落）、不过充（4.2V/cell）、不鼓包使用。存放电压3.8V/cell。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📋</div>
+        <h3>飞行前检查</h3>
+        <p>桨紧固、电池满电、GPS≥10星、罗盘已校准、SD卡有空间、返航高度已设置。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 🅲️ 深度学习 -->
+<section id="learn">
+  <div class="section-inner">
+    <div class="section-label reveal">路径 C · 深度学习</div>
+    <h2 class="section-title reveal">理解无人机背后的原理</h2>
+    <p class="section-desc reveal">从物理原理到飞控算法，适合学生、研究者、DIY爱好者</p>
+
+    <!-- 原理 -->
+    <h3 style="margin-bottom:1rem;">⚡ 飞行基本原理</h3>
+    <div class="cards reveal">
+      <div class="card">
+        <div class="card-icon">⬆️</div>
+        <h3>升力 Lift</h3>
+        <div class="formula-block"><div class="eq">L = ½ρv²AC<sub>L</sub></div></div>
+        <p>螺旋桨推动空气向下，反作用力产生升力。升力与转速平方成正比。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>推力 Thrust</h3>
+        <div class="formula-block"><div class="eq">T = C<sub>T</sub>·ρ·n²·D⁴</div></div>
+        <p>推力系数 C<sub>T</sub> 取决于桨叶几何，n 为转速(rps)，D 为桨径。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔄</div>
+        <h3>扭矩平衡</h3>
+        <p>相邻电机反向旋转抵消反扭矩。转速差产生 Pitch/Roll/Yaw 力矩，实现三轴姿态控制。</p>
+      </div>
+    </div>
+
+    <!-- 飞控公式 -->
+    <h3 style="margin:2.5rem 0 1rem;">🧮 飞控核心公式</h3>
+    <div class="accordion reveal">
+      <div class="accordion-item">
+        <button class="accordion-header">PID 控制器（姿态控制核心）</button>
+        <div class="accordion-body">
+          <div class="formula-block"><div class="eq">u(t) = K<sub>p</sub>·e(t) + K<sub>i</sub>·∫e(t)dt + K<sub>d</sub>·de(t)/dt</div></div>
+          <p>串级PID：外环角度环(P)，内环角速度环(PID)。外环输出作为内环目标值。P越大响应越快但过冲，D抑制震荡，I消除稳态误差。</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-header">四元数姿态更新</button>
+        <div class="accordion-body">
+          <div class="formula-block"><div class="eq">q̇ = ½ · q ⊗ ω</div></div>
+          <p>四元数表示姿态避免万向节死锁。q为姿态四元数，ω为陀螺仪角速度，⊗为四元数乘法。</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-header">混控矩阵 Mixer（X型四旋翼）</button>
+        <div class="accordion-body">
+          <div class="formula-block">
+            <div class="eq">M1 = Throttle − Roll + Pitch + Yaw
+M2 = Throttle + Roll − Pitch + Yaw
+M3 = Throttle + Roll + Pitch − Yaw
+M4 = Throttle − Roll − Pitch − Yaw</div>
+          </div>
+          <p>将油门/横滚/俯仰/偏航四个控制量分配到四个电机。不同构型混控矩阵不同。</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-header">互补滤波器 / Mahony AHRS</button>
+        <div class="accordion-body">
+          <div class="formula-block"><div class="eq">q_est += Δt · (½·q⊗ω + Kp·q_err)</div></div>
+          <p>融合陀螺仪（高频响应好）和加速度计（低频无漂移）。陀螺积分提供快速响应，加速度计修正长期漂移。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 硬件构成 -->
+    <h3 style="margin:2.5rem 0 1rem;">🔩 多旋翼硬件构成</h3>
+    <div class="cards reveal">
+      <div class="card"><div class="card-icon">🦴</div><h3>机架 Frame</h3><p>碳纤维/铝合金骨架，轴距决定桨径上限，重量影响续航。</p></div>
+      <div class="card"><div class="card-icon">⚙️</div><h3>电机 Motor</h3><p>无刷直流电机(BLDC)，KV值=每伏特转速。低KV配大桨，高KV配小桨。</p></div>
+      <div class="card"><div class="card-icon">🔌</div><h3>电调 ESC</h3><p>将飞控PWM转为三相交流电驱动电机。DShot协议延迟最低。</p></div>
+      <div class="card"><div class="card-icon">🪶</div><h3>螺旋桨 Prop</h3><p>桨径和螺距决定推力。正反桨配对抵消反扭矩。</p></div>
+      <div class="card"><div class="card-icon">🧠</div><h3>飞控 FC</h3><p>无人机大脑。集成IMU+气压计，运行PID+姿态解算。STM32+ArduPilot/PX4/Betaflight。</p></div>
+      <div class="card"><div class="card-icon">🔋</div><h3>电池 LiPo</h3><p>锂聚合物电池，高放电倍率。3S~6S常见。容量×电压=能量。</p></div>
+      <div class="card"><div class="card-icon">🛰️</div><h3>GPS/罗盘</h3><p>GNSS提供位置速度，磁罗盘提供航向。实现定点悬停、自动返航。</p></div>
+      <div class="card"><div class="card-icon">📡</div><h3>接收机 RX</h3><p>接收遥控信号。ELRS是主流远距离方案，CRSF协议延迟低。</p></div>
+      <div class="card"><div class="card-icon">📺</div><h3>图传 VTX</h3><p>实时画面回传。模拟低延迟，数字(DJI/HDZero/Walksnail)高清。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 🧰 工具箱 -->
+<section id="tools" style="background:var(--bg2);">
+  <div class="section-inner">
+    <div class="section-label reveal">工具箱</div>
+    <h2 class="section-title reveal">实用计算工具</h2>
+    <p class="section-desc reveal">在线计算，实时出结果</p>
+
+    <div class="tools-grid">
+      <!-- 续航计算器 -->
+      <div class="calc-card reveal" style="max-width:100%;">
+        <h3>🔋 续航时间计算器</h3>
+        <div class="calc-row">
+          <label>电池容量</label>
+          <input type="number" id="battCapacity" value="5000" min="100">
+          <span class="unit">mAh</span>
+        </div>
+        <div class="calc-row">
+          <label>电池节数</label>
+          <select id="battCells">
+            <option value="3">3S (11.1V)</option>
+            <option value="4" selected>4S (14.8V)</option>
+            <option value="6">6S (22.2V)</option>
+          </select>
+        </div>
+        <div class="calc-row">
+          <label>起飞重量</label>
+          <input type="number" id="auw" value="800" min="50">
+          <span class="unit">g</span>
+        </div>
+        <div class="calc-row">
+          <label>电机效率</label>
+          <input type="number" id="efficiency" value="7" min="1" max="15" step="0.1">
+          <span class="unit">g/W</span>
+        </div>
+        <div class="calc-row">
+          <label>预留电量</label>
+          <input type="number" id="reserve" value="20" min="0" max="50">
+          <span class="unit">%</span>
+        </div>
+        <div class="calc-result" id="enduranceResult">
+          <div class="big-num">-- 分钟</div>
+          <div class="detail">输入参数后自动计算</div>
+        </div>
+      </div>
+
+      <!-- 推重比计算器 -->
+      <div class="calc-card reveal" style="max-width:100%;">
+        <h3>🚀 推重比计算器</h3>
+        <div class="calc-row">
+          <label>单电机推力</label>
+          <input type="number" id="motorThrust" value="800" min="10">
+          <span class="unit">g</span>
+        </div>
+        <div class="calc-row">
+          <label>电机数量</label>
+          <select id="motorCount">
+            <option value="4" selected>4 (四旋翼)</option>
+            <option value="6">6 (六旋翼)</option>
+            <option value="8">8 (八旋翼)</option>
+          </select>
+        </div>
+        <div class="calc-row">
+          <label>起飞重量</label>
+          <input type="number" id="twWeight" value="800" min="50">
+          <span class="unit">g</span>
+        </div>
+        <div class="calc-result" id="twResult">
+          <div class="big-num">-- : 1</div>
+          <div class="detail">建议推重比 ≥ 1.5（悬停油门约50%）</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>🛸 DroneLab 无人机一站式导航平台</p>
+  <p style="margin-top:0.3rem;">持续更新中 · 数据仅供参考 · Built for 小辉 🎭</p>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const group = btn.parentElement;
+    group.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const targetId = btn.dataset.tab;
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById(targetId);
+    if (target) target.classList.add('active');
+  });
+});
+
+// Accordion
+document.querySelectorAll('.accordion-header').forEach(header => {
+  header.addEventListener('click', () => {
+    header.classList.toggle('open');
+    header.nextElementSibling.classList.toggle('open');
+  });
+});
+
+// Troubleshoot tree
+function showTree(problem) {
+  document.querySelectorAll('.tree-result').forEach(r => r.classList.remove('show'));
+  const target = document.getElementById('result-' + problem);
+  if (target) {
+    target.classList.add('show');
+    target.scrollIntoView({ behavior:'smooth', block:'center' });
+  }
+}
+
+// Endurance calculator
+function calcEndurance() {
+  const cap = parseFloat(document.getElementById('battCapacity').value) || 0;
+  const cells = parseInt(document.getElementById('battCells').value);
+  const auw = parseFloat(document.getElementById('auw').value) || 1;
+  const eff = parseFloat(document.getElementById('efficiency').value) || 1;
+  const reserve = parseFloat(document.getElementById('reserve').value) || 0;
+
+  const voltage = cells * 3.7;
+  const wh = cap * voltage / 1000;
+  const usableWh = wh * (1 - reserve / 100);
+  const hoverPower = auw / eff;
+  const minutes = (usableWh / hoverPower) * 60;
+
+  const result = document.getElementById('enduranceResult');
+  if (minutes > 0 && minutes < 120) {
+    result.innerHTML = `<div class="big-num">${minutes.toFixed(1)} 分钟</div>
+      <div class="detail">电池能量 ${wh.toFixed(1)}Wh · 可用 ${usableWh.toFixed(1)}Wh · 悬停功率 ${hoverPower.toFixed(1)}W · 效率 ${eff} g/W</div>`;
+  } else {
+    result.innerHTML = `<div class="big-num">-- 分钟</div><div class="detail">请检查输入参数</div>`;
+  }
+}
+
+['battCapacity','battCells','auw','efficiency','reserve'].forEach(id => {
+  document.getElementById(id).addEventListener('input', calcEndurance);
+});
+
+// Thrust-to-weight calculator
+function calcTW() {
+  const thrust = parseFloat(document.getElementById('motorThrust').value) || 0;
+  const count = parseInt(document.getElementById('motorCount').value);
+  const weight = parseFloat(document.getElementById('twWeight').value) || 1;
+  const totalThrust = thrust * count;
+  const ratio = totalThrust / weight;
+  const hoverThrottle = (weight / totalThrust) * 100;
+
+  const result = document.getElementById('twResult');
+  let color = ratio >= 2 ? 'var(--green)' : ratio >= 1.5 ? 'var(--accent)' : 'var(--orange)';
+  if (ratio < 1) color = 'var(--red)';
+
+  if (ratio > 0 && ratio < 20) {
+    result.innerHTML = `<div class="big-num" style="color:${color}">${ratio.toFixed(1)} : 1</div>
+      <div class="detail">总推力 ${totalThrust}g · 悬停油门约 ${hoverThrottle.toFixed(0)}% · ${ratio >= 2 ? '✅ 动力充沛' : ratio >= 1.5 ? '✅ 够用' : ratio >= 1 ? '⚠️ 勉强' : '❌ 飞不起来'}</div>`;
+  }
+}
+
+['motorThrust','motorCount','twWeight'].forEach(id => {
+  document.getElementById(id).addEventListener('input', calcTW);
+});
+
+// Init calculators
+calcEndurance();
+calcTW();
+</script>
+</body>
+</html>
